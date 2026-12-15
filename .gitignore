@@ -4,3 +4,4 @@ artifacts/
 .terraform/
 *.tfstate
 *.tfstate.*
+*.bin
