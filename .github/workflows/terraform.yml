@@ -1,0 +1,25 @@
+# On every pull request and push to main: the Terraform files are formatted and valid, in every root.
+# No plan or apply here: the image needs artifacts/ (built from data that isn't in the repo), and the state lives in the cluster.
+name: terraform
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        root: [infra/platform, infra/envs/dev, infra/envs/prod]
+    defaults:
+      run:
+        working-directory: ${{ matrix.root }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - run: terraform fmt -check -recursive -diff ../..
+        if: matrix.root == 'infra/envs/dev'
+      - run: terraform init -backend=false -lockfile=readonly
+      - run: terraform validate
