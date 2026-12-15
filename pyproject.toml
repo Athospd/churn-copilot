@@ -1,0 +1,17 @@
+[project]
+name = "churn-copilot"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "lightgbm>=4.7.0",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "uvicorn[standard]>=0.57.0",
+]
+
+[dependency-groups]
+train = [
+    "duckdb>=2.0.1",
+    "scikit-learn>=1.10.0",
+]

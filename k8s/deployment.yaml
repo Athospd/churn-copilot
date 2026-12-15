@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: churn-api
+  labels: {app: churn-api}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: churn-api}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}   # never fewer ready pods than replicas during an update
+  template:
+    metadata:
+      labels: {app: churn-api}
+    spec:
+      containers:
+        - name: api
+          image: churn-api:0.1.0
+          ports: [{containerPort: 8000}]
+          envFrom: [{configMapRef: {name: churn-api}}]
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 512Mi}
+          readinessProbe:        # traffic only once the model and features are loaded
+            httpGet: {path: /ready, port: 8000}
+            periodSeconds: 5
+          livenessProbe:         # restart the container if the process stops answering
+            httpGet: {path: /healthz, port: 8000}
+            initialDelaySeconds: 10
+            periodSeconds: 10
