@@ -1,4 +1,2 @@
-  File "C:\Users\ap_da\churn-copilot\llm\eval.py", line 40
-    return json.loads(raw), hashlib.sha256(raw.replace(b"
-                                                       ^
-SyntaxError: unterminated string literal (detected at line 40)
+dev-v1@e49feeb9fa5a: hit@1 15/26  hit@3 22/26  MRR 0.69
+dev-v2@221bcba64751: hit@1 16/26  hit@3 23/26  MRR 0.73

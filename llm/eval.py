@@ -37,9 +37,7 @@ Reply as JSON: {"not_in_docs": bool, "answer": str, "sources": [id, ...]}""",
 def load(name):
     raw = (HERE / "evalsets" / f"{name}.json").read_bytes()
     # hash with LF endings: Windows writes CRLF, the git checkout in CI has LF, and the set is the same
-    return json.loads(raw), hashlib.sha256(raw.replace(b"
-", b"
-")).hexdigest()[:12]
+    return json.loads(raw), hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()[:12]
 
 
 def facts_ok(text, facts):
