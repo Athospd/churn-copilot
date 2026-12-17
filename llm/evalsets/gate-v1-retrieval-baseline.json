@@ -1,0 +1,25 @@
+{
+ "set_hash": "c7d0d1e091d4",
+ "hit3": {
+  "What AUC does the churn model reach on validation, and what does recency alone get?": true,
+  "How many rows are used for training and for validation?": true,
+  "When does the load test fail the deploy?": true,
+  "How long does the first request to the serving endpoint take?": true,
+  "At what CPU usage does the autoscaler add pods, and up to how many?": true,
+  "How much CPU and memory does each API pod request?": false,
+  "How do I reach the API from my laptop once it runs on kind?": true,
+  "How many prompt tokens were reused across different customers?": true,
+  "How long would it take to explain every customer on the laptop?": true,
+  "How much energy did a call with thinking switched on use?": true,
+  "When does the weekly training job run?": true,
+  "Where does the data check get the previous row count from?": true,
+  "Does the pipeline quarantine rows that break the contract?": true,
+  "Which workflow file checks the Terraform code on pull requests?": true,
+  "How do I tear down the dev environment?": false,
+  "How many resources did the first terraform apply create?": true,
+  "Why did the average predicted churn fall every month?": true,
+  "What does the change data feed do for the online feature store?": true,
+  "How much did each thinking call write before it was cut off?": true,
+  "What does monitor.py set up?": false
+ }
+}

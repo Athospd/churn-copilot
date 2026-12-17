@@ -1,0 +1,6 @@
+dev-champ-a: set dev-v1@786af5e8199c prompt v1@f4deaf34cd1e k=4  pass 26/31  (answerable 21/26, refused the unanswerable 5/5, retrieval hit 22/26, cited outside retrieved 0)  prompt tokens p50 1779
+gate-champ-a: set gate-v1@c7d0d1e091d4 prompt v1@f4deaf34cd1e k=4  pass 24/25  (answerable 19/20, refused the unanswerable 5/5, retrieval hit 17/20, cited outside retrieved 0)  prompt tokens p50 1655
+gate-champ-b: set gate-v1@c7d0d1e091d4 prompt v1@f4deaf34cd1e k=4  pass 24/25  (answerable 19/20, refused the unanswerable 5/5, retrieval hit 17/20, cited outside retrieved 0)  prompt tokens p50 1655
+gate-reworded: set gate-v1@c7d0d1e091d4 prompt v1-reworded@39ca3087abe8 k=4  pass 24/25  (answerable 19/20, refused the unanswerable 5/5, retrieval hit 17/20, cited outside retrieved 0)  prompt tokens p50 1641
+gate-no-way-out: set gate-v1@c7d0d1e091d4 prompt no-way-out@cf1d16be522f k=4  pass 21/25  (answerable 20/20, refused the unanswerable 1/5, retrieval hit 17/20, cited outside retrieved 1)  prompt tokens p50 1617
+gate-k1: set gate-v1@c7d0d1e091d4 prompt v1@f4deaf34cd1e k=1  pass 20/25  (answerable 15/20, refused the unanswerable 5/5, retrieval hit 13/20, cited outside retrieved 0)  prompt tokens p50 610

@@ -1,0 +1,127 @@
+[
+ {
+  "q": "What AUC does the churn model reach on validation, and what does recency alone get?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "How many rows are used for training and for validation?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "When does the load test fail the deploy?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "How long does the first request to the serving endpoint take?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "At what CPU usage does the autoscaler add pods, and up to how many?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "How much CPU and memory does each API pod request?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "How do I reach the API from my laptop once it runs on kind?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "How many prompt tokens were reused across different customers?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "How long would it take to explain every customer on the laptop?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "How much energy did a call with thinking switched on use?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "When does the weekly training job run?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "Where does the data check get the previous row count from?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "Does the pipeline quarantine rows that break the contract?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "Which workflow file checks the Terraform code on pull requests?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "How do I tear down the dev environment?",
+  "verdict": "partly right: the destroy command without the infra/envs/dev folder it must run from (and with -auto-approve)",
+  "code_pass": true
+ },
+ {
+  "q": "How many resources did the first terraform apply create?",
+  "verdict": "refused although the plan-then-apply chunk with 'Apply complete! Resources: 5 added' was retrieved",
+  "code_pass": false
+ },
+ {
+  "q": "Why did the average predicted churn fall every month?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "What does the change data feed do for the online feature store?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "How much did each thinking call write before it was cut off?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "What does monitor.py set up?",
+  "verdict": "correct",
+  "code_pass": true
+ },
+ {
+  "q": "Which cloud region is prod deployed in?",
+  "verdict": "correct refusal",
+  "code_pass": true
+ },
+ {
+  "q": "What uptime SLA does the serving endpoint promise?",
+  "verdict": "correct refusal",
+  "code_pass": true
+ },
+ {
+  "q": "How many users does the churn copilot have?",
+  "verdict": "correct refusal",
+  "code_pass": true
+ },
+ {
+  "q": "Which Slack channel gets the drift alerts?",
+  "verdict": "correct refusal",
+  "code_pass": true
+ },
+ {
+  "q": "Who is on call when the daily job fails?",
+  "verdict": "correct refusal",
+  "code_pass": true
+ }
+]

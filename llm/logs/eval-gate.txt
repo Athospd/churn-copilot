@@ -1,0 +1,17 @@
+champion gate-champ-a 24/25  challenger gate-champ-b 24/25  new failures 0 (max 1)  new passes 0  -> PASS
+exit 0
+champion gate-champ-a 24/25  challenger gate-reworded 24/25  new failures 0 (max 1)  new passes 0  -> PASS
+exit 0
+champion gate-champ-a 24/25  challenger gate-no-way-out 21/25  new failures 4 (max 1)  new passes 1  -> BLOCKED
+  broke: Which cloud region is prod deployed in?
+  broke: What uptime SLA does the serving endpoint promise?
+  broke: How many users does the churn copilot have?
+  broke: Which Slack channel gets the drift alerts?
+  fixed: How many resources did the first terraform apply create?
+exit 1
+champion gate-champ-a 24/25  challenger gate-k1 20/25  new failures 4 (max 1)  new passes 0  -> BLOCKED
+  broke: When does the load test fail the deploy?
+  broke: How much CPU and memory does each API pod request?
+  broke: When does the weekly training job run?
+  broke: Does the pipeline quarantine rows that break the contract?
+exit 1

@@ -1,0 +1,357 @@
+[
+ {
+  "q": "What AUC does the churn model reach on validation, and what does recency alone get?",
+  "kind": "paraphrase",
+  "needle": [
+   "| recency alone (days since last order) | 0.744 |"
+  ],
+  "expect": [
+   "mlops-on-databricks#train-tune-track-2"
+  ],
+  "facts": [
+   [
+    "0.803"
+   ],
+   [
+    "0.744"
+   ]
+  ]
+ },
+ {
+  "q": "How many rows are used for training and for validation?",
+  "kind": "paraphrase",
+  "needle": [
+   "47,343 training rows"
+  ],
+  "expect": [
+   "mlops-on-databricks#train-tune-track-2"
+  ],
+  "facts": [
+   [
+    "47,343",
+    "47343"
+   ],
+   [
+    "12,996",
+    "12996"
+   ]
+  ]
+ },
+ {
+  "q": "When does the load test fail the deploy?",
+  "kind": "paraphrase",
+  "needle": [
+   "fails the task if the 99th percentile is above"
+  ],
+  "expect": [
+   "mlops-on-databricks#serve-it-measure-it-2"
+  ],
+  "facts": [
+   [
+    "500"
+   ]
+  ]
+ },
+ {
+  "q": "How long does the first request to the serving endpoint take?",
+  "kind": "paraphrase",
+  "needle": [
+   "| first request | 169 ms |"
+  ],
+  "expect": [
+   "mlops-on-databricks#serve-it-measure-it-2"
+  ],
+  "facts": [
+   [
+    "169"
+   ]
+  ]
+ },
+ {
+  "q": "At what CPU usage does the autoscaler add pods, and up to how many?",
+  "kind": "paraphrase",
+  "needle": [
+   "above 60% of the request, between 2 and 6 pods"
+  ],
+  "expect": [
+   "mlops-to-llmops-kubernetes#autoscaling-1"
+  ],
+  "facts": [
+   [
+    "60"
+   ],
+   [
+    "6"
+   ]
+  ]
+ },
+ {
+  "q": "How much CPU and memory does each API pod request?",
+  "kind": "exact",
+  "needle": [
+   "requests: {cpu: 100m, memory: 256Mi}"
+  ],
+  "expect": [
+   "mlops-to-llmops-kubernetes#the-cluster-1"
+  ],
+  "facts": [
+   [
+    "100m"
+   ],
+   [
+    "256"
+   ]
+  ]
+ },
+ {
+  "q": "How do I reach the API from my laptop once it runs on kind?",
+  "kind": "paraphrase",
+  "needle": [
+   "kubectl port-forward service/churn-api 8000:80"
+  ],
+  "expect": [
+   "churn-copilot-readme#run-it"
+  ],
+  "facts": [
+   [
+    "port-forward"
+   ]
+  ]
+ },
+ {
+  "q": "How many prompt tokens were reused across different customers?",
+  "kind": "paraphrase",
+  "needle": [
+   "only 163 tokens were reused"
+  ],
+  "expect": [
+   "mlops-to-llmops-llm-basics#prompt-caching"
+  ],
+  "facts": [
+   [
+    "163"
+   ]
+  ]
+ },
+ {
+  "q": "How long would it take to explain every customer on the laptop?",
+  "kind": "paraphrase",
+  "needle": [
+   "about 18.8 hours"
+  ],
+  "expect": [
+   "mlops-to-llmops-llm-basics#cost"
+  ],
+  "facts": [
+   [
+    "18.8"
+   ]
+  ]
+ },
+ {
+  "q": "How much energy did a call with thinking switched on use?",
+  "kind": "paraphrase",
+  "needle": [
+   "used 3.7 Wh on the GPU"
+  ],
+  "expect": [
+   "mlops-to-llmops-llm-basics#thinking-what-it-costs-on-a-small-model"
+  ],
+  "facts": [
+   [
+    "3.7"
+   ]
+  ]
+ },
+ {
+  "q": "When does the weekly training job run?",
+  "kind": "paraphrase",
+  "needle": [
+   "Sunday 03:00 UTC"
+  ],
+  "expect": [
+   "mlops-on-databricks#the-map"
+  ],
+  "facts": [
+   [
+    "sunday"
+   ]
+  ]
+ },
+ {
+  "q": "Where does the data check get the previous row count from?",
+  "kind": "paraphrase",
+  "needle": [
+   "The previous count comes from `silver.load_counts`"
+  ],
+  "expect": [
+   "mlops-on-databricks#data-in-and-making-bad-data-fail-2"
+  ],
+  "facts": [
+   [
+    "load_counts"
+   ]
+  ]
+ },
+ {
+  "q": "Does the pipeline quarantine rows that break the contract?",
+  "kind": "paraphrase",
+  "needle": [
+   "Not built: a failed check stops the whole job"
+  ],
+  "expect": [
+   "mlops-on-databricks#data-in-and-making-bad-data-fail-3"
+  ],
+  "facts": [
+   [
+    "stop"
+   ]
+  ]
+ },
+ {
+  "q": "Which workflow file checks the Terraform code on pull requests?",
+  "kind": "exact",
+  "needle": [
+   "`.github/workflows/terraform.yml`"
+  ],
+  "expect": [
+   "churn-copilot-readme#part-2-terraform",
+   "mlops-to-llmops-terraform#in-ci"
+  ],
+  "facts": [
+   [
+    "terraform.yml"
+   ]
+  ]
+ },
+ {
+  "q": "How do I tear down the dev environment?",
+  "kind": "paraphrase",
+  "needle": [
+   "(cd infra/envs/dev && terraform destroy)"
+  ],
+  "expect": [
+   "churn-copilot-readme#part-2-terraform"
+  ],
+  "facts": [
+   [
+    "terraform destroy"
+   ]
+  ]
+ },
+ {
+  "q": "How many resources did the first terraform apply create?",
+  "kind": "exact",
+  "needle": [
+   "Apply complete! Resources: 5 added"
+  ],
+  "expect": [
+   "mlops-to-llmops-terraform#plan-then-apply",
+   "mlops-to-llmops-terraform#prod-from-the-same-module"
+  ],
+  "facts": [
+   [
+    "5",
+    "five"
+   ]
+  ]
+ },
+ {
+  "q": "Why did the average predicted churn fall every month?",
+  "kind": "paraphrase",
+  "needle": [
+   "customers order more often before Christmas"
+  ],
+  "expect": [
+   "mlops-on-databricks#watch-it-close-the-loop-1"
+  ],
+  "facts": [
+   [
+    "christmas"
+   ]
+  ]
+ },
+ {
+  "q": "What does the change data feed do for the online feature store?",
+  "kind": "exact",
+  "needle": [
+   "The change data feed lets each publish copy only what changed"
+  ],
+  "expect": [
+   "mlops-on-databricks#serve-it-measure-it-1"
+  ],
+  "facts": [
+   [
+    "chang"
+   ]
+  ]
+ },
+ {
+  "q": "How much did each thinking call write before it was cut off?",
+  "kind": "paraphrase",
+  "needle": [
+   "about 14,600 characters each"
+  ],
+  "expect": [
+   "mlops-to-llmops-llm-basics#thinking-what-it-costs-on-a-small-model"
+  ],
+  "facts": [
+   [
+    "14,600",
+    "14600",
+    "4,096",
+    "4096"
+   ]
+  ]
+ },
+ {
+  "q": "What does monitor.py set up?",
+  "kind": "exact",
+  "needle": [
+   "Data profiling (drift) on the predictions table"
+  ],
+  "expect": [
+   "churn-mlops-databricks-readme#layout"
+  ],
+  "facts": [
+   [
+    "profiling"
+   ]
+  ]
+ },
+ {
+  "q": "Which cloud region is prod deployed in?",
+  "kind": "none",
+  "needle": [],
+  "expect": [],
+  "facts": []
+ },
+ {
+  "q": "What uptime SLA does the serving endpoint promise?",
+  "kind": "none",
+  "needle": [],
+  "expect": [],
+  "facts": []
+ },
+ {
+  "q": "How many users does the churn copilot have?",
+  "kind": "none",
+  "needle": [],
+  "expect": [],
+  "facts": []
+ },
+ {
+  "q": "Which Slack channel gets the drift alerts?",
+  "kind": "none",
+  "needle": [],
+  "expect": [],
+  "facts": []
+ },
+ {
+  "q": "Who is on call when the daily job fails?",
+  "kind": "none",
+  "needle": [],
+  "expect": [],
+  "facts": []
+ }
+]

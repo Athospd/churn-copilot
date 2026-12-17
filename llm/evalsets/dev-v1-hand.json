@@ -1,0 +1,157 @@
+[
+ {
+  "q": "How do I go back to the previous version of the API after a bad deploy on Kubernetes?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "A new pod keeps getting killed right after it starts. What was the cause?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "Why does a pod need a readiness check separate from the liveness check?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "How long did the autoscaler wait before removing pods after load stopped?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "What stops two people from changing the infrastructure at the same moment?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "Someone changed the cluster by hand. How do I see only what changed outside the code?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "Why doesn't Terraform keep resetting the number of pods the autoscaler chose?",
+  "retrieved_expected": true,
+  "verdict": "partly right: the fix (ignore_changes on replicas) is right, the first sentence says Terraform does reset the count"
+ },
+ {
+  "q": "Where is the infrastructure state stored, and how is it locked?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "When does a new model replace the one in production?",
+  "retrieved_expected": false,
+  "verdict": "partly right: 'after it passes validation' plus a timeout detail; the gate rule (AUC within 0.005) is missing; retrieval missed the gate chunk"
+ },
+ {
+  "q": "How does the pipeline avoid using information from the future when building training data?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "How fast is the serving endpoint under load?",
+  "retrieved_expected": true,
+  "verdict": "refused although the latency table was in the first retrieved chunk"
+ },
+ {
+  "q": "What does the pipeline do when a partner sends the same file twice?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "Why are the job schedules switched off by default?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "Why was the explanation sometimes several times slower?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "Does raising the randomness fix wrong explanations?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "How often were the explanations wrong even though the JSON was valid?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "What does it cost in energy to explain one customer on the laptop?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "What does 127.0.0.1 have to do with latency?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "What is MAX_AUC_DROP?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "What does pred_contrib=True give?",
+  "retrieved_expected": false,
+  "verdict": "refused: retrieval missed the chunk"
+ },
+ {
+  "q": "What are maxSurge and maxUnavailable set to?",
+  "retrieved_expected": false,
+  "verdict": "refused: retrieval missed the chunk"
+ },
+ {
+  "q": "What does --kubelet-insecure-tls fix on kind?",
+  "retrieved_expected": true,
+  "verdict": "partly right: says how to apply the flag, not what it fixes (the node certificate)"
+ },
+ {
+  "q": "What does num_predict do in the explanation call?",
+  "retrieved_expected": false,
+  "verdict": "correct, from a chunk the label didn't count (the code block with num_predict 4096)"
+ },
+ {
+  "q": "What is in .terraform.lock.hcl?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "How many Optuna trials does training run?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "What does if: always() do in the CI workflow?",
+  "retrieved_expected": true,
+  "verdict": "correct"
+ },
+ {
+  "q": "How do I deploy this on AWS EKS?",
+  "retrieved_expected": false,
+  "verdict": "correct refusal"
+ },
+ {
+  "q": "Which vector database does part 4 use and how many documents does it hold?",
+  "retrieved_expected": false,
+  "verdict": "correct refusal"
+ },
+ {
+  "q": "What GPU does the Databricks serving endpoint run on?",
+  "retrieved_expected": false,
+  "verdict": "correct refusal"
+ },
+ {
+  "q": "How do I rotate the Databricks personal access token?",
+  "retrieved_expected": false,
+  "verdict": "correct refusal"
+ },
+ {
+  "q": "What was the churn model's precision at a 0.5 threshold?",
+  "retrieved_expected": false,
+  "verdict": "correct refusal"
+ }
+]

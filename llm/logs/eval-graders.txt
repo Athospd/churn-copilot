@@ -1,0 +1,6 @@
+code  agrees with my labels on 25/26  (passed what I failed 1, failed what I passed 0)
+judge agrees with my labels on 22/26  (passed what I failed 2, failed what I passed 2)
+  hand F code P judge correct      Why doesn't Terraform keep resetting the number of pods the autoscaler
+  hand P code P judge partly right What does the pipeline do when a partner sends the same file twice?
+  hand F code F judge correct      What does --kubelet-insecure-tls fix on kind?
+  hand P code P judge wrong        What does num_predict do in the explanation call?

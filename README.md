@@ -62,6 +62,20 @@ uv run --group llm python llm/rag.py answer
 
 Results are in `llm/logs/` (`ingest.txt`, `retrieve.txt`, `answer-chunks-vector-k4.txt`) and `llm/runs/`. On 26 answerable questions, the right chunk was in the top 3 for 22 with vector search and 18 with full-text. All 5 unanswerable questions were refused.
 
+## Part 5: evals and the gate
+
+`llm/eval.py` grades the docs assistant and gates changes to it. The eval sets are in `llm/evalsets/` (built by `llm/_make_evalsets.py`): `dev-v1` and `dev-v2` (part 4's questions, before and after one label fix) and `gate-v1` (25 held-out questions, 5 of them not answerable from the docs). Each answerable question lists key facts. An answer passes when it contains them all, cites only retrieved chunks and doesn't refuse. An unanswerable question passes only when refused. My hand labels are in `dev-v1-hand.json` and `gate-v1-hand.json`.
+
+```sh
+uv run --group llm python llm/eval.py run --set gate-v1 --prompt v1 --tag champ
+uv run --group llm python llm/eval.py run --set gate-v1 --prompt v1-reworded --tag chall
+uv run --group llm python llm/eval.py gate champ chall          # exit 1 = blocked (more than 1 new failure)
+uv run --group llm python llm/eval.py graders <dev-v1 run tag>  # key facts and an LLM judge vs the hand labels
+uv run --group llm python llm/eval.py retrieval-gate            # top-3 retrieval vs the committed baseline
+```
+
+The retrieval gate also runs in CI (`.github/workflows/eval.yml`, on CPU). The answer gate needs a GPU and runs locally. Results are in `llm/logs/eval-*.txt`: a reworded prompt passed; a prompt without the "not in the docs" way out and retrieval with k=1 were each blocked with 4 new failures.
+
 ## Run it
 
 Needs [uv](https://docs.astral.sh/uv/), Docker, [kind](https://kind.sigs.k8s.io/) and kubectl, plus the daily CSV files made by `scripts/replay.py` in the Databricks repo (from the [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) data, CC BY 4.0).

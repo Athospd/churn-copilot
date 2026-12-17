@@ -1,0 +1,3 @@
+baseline gate-v1@c7d0d1e091d4: hit@3 17/20
+retrieval gate-v1@c7d0d1e091d4: hit@3 baseline 17/20, now 17/20 -> PASS
+exit 0

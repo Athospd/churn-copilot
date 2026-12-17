@@ -1,0 +1,30 @@
+# Retrieval gate on every pull request and push to main that touches the LLM code or the docs.
+# Runs on CPU: Postgres + pgvector as a service, Ollama with nomic-embed-text, then ingest and the retrieval gate.
+# The answer gate (eval.py run + gate) needs the GPU, so it runs locally; see the README.
+name: eval
+on:
+  pull_request:
+    paths: ["llm/**", "docs/corpus/**", ".github/workflows/eval.yml"]
+  push:
+    branches: [main]
+    paths: ["llm/**", "docs/corpus/**", ".github/workflows/eval.yml"]
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env: {POSTGRES_PASSWORD: churn, POSTGRES_DB: copilot}
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Ollama with the embedding model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          until curl -s http://127.0.0.1:11434/api/version; do sleep 1; done
+          ollama pull nomic-embed-text
+      - run: uv run --group llm python llm/rag.py ingest
+      - run: uv run --group llm python llm/eval.py retrieval-gate --set gate-v1
