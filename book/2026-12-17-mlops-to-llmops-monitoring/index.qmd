@@ -34,6 +34,8 @@ replayed 399 recorded answers from 15 runs
   the 4 answers the no-way-out prompt broke in part 5: guardrails catch 4
 ```
 
+*Update: two claims in this section were corrected while I worked on [part 8](../2026-12-17-mlops-to-llmops-end-to-end/index.qmd). The 6 catches all come from the "says not covered" check, not from two checks together, and the one bad citation in part 5 came with a refusal, which the guardrails skip.*
+
 Most of the 32 failing answers were already refusals, from a retrieval miss or a too-cautious model. A guardrail can only turn an answer into a refusal, so the number that matters is the 12 failing answers the model actually gave. The guardrails catch 6 of them, all through the "says not covered" check:
 
 - the 4 from part 5's prompt without a way out, including the invented "approximately 400,506 transactions";

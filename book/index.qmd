@@ -4,7 +4,7 @@ I had built a churn model on Databricks from raw files to a served API: ingestio
 
 This book is the answer I found, built in one repository, [churn-copilot](https://github.com/Athospd/churn-copilot). It starts from the Databricks pipeline and adds, one chapter at a time, what an LLM feature needs: the platform pieces that Databricks had hidden from me (Kubernetes, Terraform), then an LLM call, retrieval over the project's own docs, evals and a gate that blocks a bad prompt, a choice between an API and a local GPU, monitoring without labels, and guardrails. The last chapter rebuilds everything from fresh clones.
 
-Every number in the book comes from a run whose log is in the repository. Where traffic is simulated, the text says so. When a later chapter found a mistake in an earlier one, the earlier chapter says so too, instead of being quietly rewritten.
+Every number in the book comes from a run whose log is in churn-copilot or, for the prologue, in [churn-mlops-databricks](https://github.com/Athospd/churn-mlops-databricks). Where traffic is simulated, the text says so. When later work found a mistake in an earlier chapter, that chapter has a note saying what changed.
 
 The chapters were first published as a [blog series](https://athospd.github.io/athosdamiani/blog.html), so each one says "this post" and can be read on its own. The prologue describes the Databricks pipeline that the rest of the book keeps comparing against, and the introduction lays out the plan as a table of twins: each MLOps job next to its LLMOps counterpart. Chapter numbers match the part numbers used in the text.
 
