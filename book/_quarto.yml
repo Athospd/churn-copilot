@@ -1,0 +1,61 @@
+# The blog series "From MLOps to LLMOps" as a book. The chapters are generated: edit the posts, then run `python _sync.py`.
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "From MLOps to LLMOps"
+  subtitle: "One project, from a churn model on Databricks to an LLM feature, with every number measured"
+  author: "Athos Petri Damiani"
+  date: 2026-12-17
+  description: "An MLOps engineer's way into LLMOps: every MLOps idea next to its LLM twin, each one built in one repo and measured."
+  cover-image: cover.png
+  cover-image-alt: "Book cover in a dark pixel style: the title From MLOps to LLMOps, the line one project, every number measured, the eight topics of the book as coloured squares, and the author's name."
+  site-url: https://athospd.github.io/churn-copilot/
+  repo-url: https://github.com/Athospd/churn-copilot
+  repo-subdir: book
+  repo-actions: [issue]
+  open-graph: true
+  twitter-card: true
+  chapters:
+    - index.qmd
+    - 2026-12-15-mlops-on-databricks/index.qmd
+    - 2026-12-15-mlops-to-llmops-twins/index.qmd
+    - 2026-12-15-mlops-to-llmops-kubernetes/index.qmd
+    - 2026-12-15-mlops-to-llmops-terraform/index.qmd
+    - 2026-12-17-mlops-to-llmops-llm-basics/index.qmd
+    - 2026-12-17-mlops-to-llmops-retrieval/index.qmd
+    - 2026-12-17-mlops-to-llmops-evals/index.qmd
+    - 2026-12-17-mlops-to-llmops-api-or-gpu/index.qmd
+    - 2026-12-17-mlops-to-llmops-monitoring/index.qmd
+    - 2026-12-17-mlops-to-llmops-end-to-end/index.qmd
+    - references.qmd
+  appendices:
+    - glossary.qmd
+
+bibliography: references.bib
+nocite: |
+  @*
+
+license: "CC BY-NC-SA"
+google-scholar: true
+citation:
+  type: book
+  version: "1.0.0"
+  url: https://athospd.github.io/churn-copilot/
+
+number-depth: 1
+
+format:
+  html:
+    theme:
+      dark: [darkly, theme/pixel-dark.scss, theme/pixel.scss]
+      light: [cosmo, theme/pixel-light.scss, theme/pixel.scss]
+    respect-user-color-scheme: true
+    highlight-style: github
+    code-copy: true
+    code-overflow: wrap
+    date-modified: today
+
+crossref:
+  appendix-delim: ":"

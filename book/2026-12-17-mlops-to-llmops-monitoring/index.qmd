@@ -1,0 +1,115 @@
+# Monitoring without labels, and guardrails
+
+![](thumbnail.png)
+
+In [the Databricks post](../2026-12-15-mlops-on-databricks/index.qmd), the churn model is monitored in two ways. The prediction and feature distributions are compared with training right away, and the true labels arrive 90 days after each snapshot, when it becomes clear who stopped buying. The docs assistant from [part 4](../2026-12-17-mlops-to-llmops-retrieval/index.qmd) has no second half. Nobody tells it whether an answer was right.
+
+This part asks what it can watch instead, and what it can check before an answer reaches the user. As in [part 5](../2026-12-17-mlops-to-llmops-evals/index.qmd), every check is scored against labels I already have before it's trusted. The code is [`llm/monitor.py`](https://github.com/Athospd/churn-copilot/blob/main/llm/monitor.py) and [`llm/guard.py`](https://github.com/Athospd/churn-copilot/blob/main/llm/guard.py) in churn-copilot, and the logs are in [`llm/logs/`](https://github.com/Athospd/churn-copilot/tree/main/llm/logs) (`monitor-*.txt`). It all ran on the laptop's `qwen3.5:4b`, at no API cost.
+
+## The twins
+
+| Churn model (MLOps) | Docs assistant (LLMOps) |
+|---|---|
+| Labels arrive 90 days later | Labels never arrive |
+| Prediction distribution drift | Refusal rate |
+| Feature drift | Distance from the question to the nearest chunk |
+| Performance once labels arrive | A small weekly sample I label by hand |
+| Data checks before scoring | Guardrails before and after the model call |
+
+## Guardrails, scored on 399 answers I already graded
+
+Parts 5 and 6 left 15 recorded runs, 399 answers in all, each graded pass or fail. That is a test set for guardrails, with a known answer for every case. [`guard.py`](https://github.com/Athospd/churn-copilot/blob/main/llm/guard.py) has three checks that run after the model replies. If any of them fires, the answer becomes a refusal:
+
+- **Says "not covered" but answers anyway.** A regular expression for phrases like "the excerpts do not specify", on an answer flagged as answered.
+- **Bad citation.** No sources, or a source that wasn't retrieved.
+- **A number not in the excerpts.** Every number in the answer with 3 or more digits must appear in the retrieved text, with `47,343` and `47343` treated as the same. Shorter numbers match by chance too often, so they aren't checked. The code says so in a `shortcut:` comment.
+
+Replayed over every recorded answer ([`monitor-guardrails.txt`](https://github.com/Athospd/churn-copilot/blob/main/llm/logs/monitor-guardrails.txt)):
+
+```text
+replayed 399 recorded answers from 15 runs
+  failing answers flagged: 6/32   passing answers flagged (would become refusals): 1/367
+  says not covered         on failing   6  on passing   1
+  number not in excerpts   on failing   1  on passing   0
+  the 4 answers the no-way-out prompt broke in part 5: guardrails catch 4
+```
+
+Most of the 32 failing answers were already refusals, from a retrieval miss or a too-cautious model. A guardrail can only turn an answer into a refusal, so the number that matters is the 12 failing answers the model actually gave. The guardrails catch 6 of them, all through the "says not covered" check:
+
+- the 4 from part 5's prompt without a way out, including the invented "approximately 400,506 transactions";
+- 2 where Haiku and Sonnet said, correctly, that the excerpts don't explain `--kubelet-insecure-tls`, while flagging the answer as answered.
+
+The other 6 are wrong answers that look like right ones, and nothing cheap in code catches those.
+
+The price is 1 of 367 good answers. Haiku answered the duplicate-file question correctly, then added "the docs do not say explicitly what happens if the same data arrives under a different file name". That honest caveat matches the regular expression, so the answer would become a refusal. I'd accept that trade here, and the number is what lets me decide.
+
+The other two checks added nothing on these runs. The number check fired once, on the 400,506 answer the first check had already caught; its own catch came later, in week 2 below. The citation check never fired. The one bad citation in part 5, `['']` from the on-call answer, came with `not_in_docs` set to true, and the guardrails leave refusals alone. Both checks stay, because they cost nothing.
+
+## The check before the model: distance doesn't do what I hoped
+
+A check before the model call would save the call. The obvious candidate: if no chunk is close to the question, refuse. I measured the cosine distance from each question to its nearest chunk, on both eval sets ([`monitor-distance.txt`](https://github.com/Athospd/churn-copilot/blob/main/llm/logs/monitor-distance.txt)):
+
+```text
+top-1 distance   answerable                 unanswerable
+dev-v1           n=26 median 0.317 max 0.430   n=5 median 0.368 min 0.301
+gate-v1          n=20 median 0.315 max 0.422   n=5 median 0.383 min 0.278
+```
+
+The unanswerable questions are slightly further away on average, but they overlap completely. The closest unanswerable question (0.278) is nearer to the docs than most answerable ones. "Which Slack channel gets the drift alerts?" is about the project; the docs just don't say. Distance measures whether a question is on topic, not whether the docs answer it.
+
+So the threshold can only catch off-topic questions. I set it on dev at 0.430, the furthest any answerable question got, so no dev question would be refused. On the gate set it refused nothing either, which is what I wanted. It does its job on the off-topic questions below.
+
+## Two weeks of traffic, one of them simulated
+
+To see the signals move, I need traffic. The assistant has no users, so I made two weeks of it, and the second is **simulated**: I wrote it before running anything.
+
+- **Week 1:** the 56 questions of the two eval sets, which the docs answer as well as they can.
+- **Week 2:** 33 questions:
+  - 20 about parts 4 to 6 of this series. They're real questions, but the docs snapshot was taken before those parts were written. This is the drift: the product moved on and the docs didn't.
+  - 10 repeated from week 1.
+  - 3 off topic: lasagna, the 2022 World Cup, and a poem about customer churn.
+
+For the 20 new questions I also wrote the facts a right answer must contain. That is the small hand-labelled sample a real team would check each week.
+
+`monitor.py serve` answers the traffic the way the deployed assistant would, with the guardrails on, and logs only what production could see: the distances, refusals, flags, latency and tokens. No labels.
+
+![The refusal rate per week, from llm/logs/monitor-weeks-after.txt.](weeks.png)
+
+```text
+signal                                      w1          w2   w2-docs-updated
+questions                                   56          33          33
+top-1 distance, median                   0.323       0.358       0.324
+refused (final answer)                     25%         70%         33%
+  refused before the model                   0           2           2
+  model refused                             14          20           8
+  guardrail turned into refusal              0           1           1
+```
+
+**The refusal rate is the alarm.** It went from 25% to 70% while the median distance moved from 0.323 to 0.358. If the refusal rate is all you watch, you see that something changed. To know what, you read the questions behind the refusals. Here, 20 of the 23 refusals were the new questions about the evals and the API, which the docs don't cover yet.
+
+Other things the log showed:
+
+- **The distance check refused 2 of the 3 off-topic questions** (lasagna at 0.451, the World Cup at 0.508) without spending a model call. The poem about customer churn sounds on topic (0.324 after the update), so it reached the model, which refused it.
+- **The number guardrail caught a real one.** Asked how much GPU energy the laptop uses per 1,000 answers, the model found part 3's "0.22 Wh to explain one customer", multiplied by 1,000, and answered "approximately 220 Wh". 220 isn't in the excerpts, so the answer became a refusal. It was the right call: the measured figure, in part 6, is 43 Wh.
+- **Latency isn't a signal on this laptop.** The median went from 2.5 s to 3.6 s and then to 4.6 s, with shorter answers in week 2. As part 6 showed, this GPU's speed moves for reasons outside the code.
+
+## The fix, and what the labels say
+
+The fix for stale docs is the ingest from part 4. I added parts 4 to 6 to `docs/corpus/`, and `rag.py ingest` embedded only the 26 new chunks, in 1.1 s. Before trusting it, the retrieval gate from part 5 had to pass: adding chunks can push the right one out of the top 3 for an old question. It passed with 17 of 20, the same as before. It also runs in CI, because the change touches `docs/corpus/`.
+
+Then I sent the same week 2 traffic again. The refusal rate dropped to 33%. The labelled sample says how much of that is real:
+
+- **Before the update:** 0 of 20 right.
+- **After, by the code grader:** 9 of 20. By my reading, 11. Two right answers said "25 out of 26", a spelling my facts didn't list. It's part 5's lesson again: the labels need checking as much as the answers. My verdicts are in [`week2-hand.json`](https://github.com/Athospd/churn-copilot/blob/main/llm/traffic/week2-hand.json).
+- **2 wrong answers.** One gave the dev set's 22/26 as the retrieval gate's baseline (it's 17/20 on the gate set). One gave half of a range.
+- **7 still refused.** For 4 of them, the chunk with the fact wasn't among the top 4. For the other 3, it was, and the model refused anyway, the same over-caution part 6 saw. The first is a retrieval problem, the second a model problem, and the refusal rate alone can't tell them apart.
+
+So the refusal rate told me something was wrong, and its drop told me the fix worked. Only the labelled sample could say it worked for about half the new questions. Without labels, you know that something changed, but not whether the answers are right.
+
+## What I can answer now
+
+- **How do you monitor an LLM feature without labels?** Log what you can see on every answer: whether it refused, how far the question was from the docs, which guardrails fired, latency and tokens. Watch the refusal rate first. In this simulated week it moved from 25% to 70% when the docs fell behind, while distance barely moved. Then label a small sample each week, because only the labels say whether the answers are right.
+- **Which guardrails are worth having?** The ones you've scored. Here, one regular expression caught 6 of the 12 wrong answers that reached the user, including every bad answer from the risky prompt in part 5, at the cost of 1 good answer in 367. A number check caught an invented figure in week 2. A distance threshold before the model caught off-topic questions, but it can't tell an answerable question from an unanswerable one.
+- **What's the MLOps twin?** Data checks and drift monitors stay, and the labels that arrive 90 days later become a sample you label yourself. The gate and the retrieval check from part 5 decide whether the fix is safe to ship, as the promotion gate does for a retrained model.
+
+Next in the series: [part 8, the whole project end to end](../2026-12-17-mlops-to-llmops-end-to-end/index.qmd), from the churn pipeline to the docs assistant, and what I'd do first on a real team.

@@ -1,0 +1,33 @@
+# Preface {.unnumbered}
+
+I had built a churn model on Databricks from raw files to a served API: ingestion with data checks, a feature table, training tracked in MLflow, a promotion gate, a serving endpoint, a load test and drift monitoring. Then I wanted to know how much of that carries over to a feature built on a large language model, and what doesn't.
+
+This book is the answer I found, built in one repository, [churn-copilot](https://github.com/Athospd/churn-copilot). It starts from the Databricks pipeline and adds, one chapter at a time, what an LLM feature needs: the platform pieces that Databricks had hidden from me (Kubernetes, Terraform), then an LLM call, retrieval over the project's own docs, evals and a gate that blocks a bad prompt, a choice between an API and a local GPU, monitoring without labels, and guardrails. The last chapter rebuilds everything from fresh clones.
+
+Every number in the book comes from a run whose log is in the repository. Where traffic is simulated, the text says so. When a later chapter found a mistake in an earlier one, the earlier chapter says so too, instead of being quietly rewritten.
+
+The chapters were first published as a [blog series](https://athospd.github.io/athosdamiani/blog.html), so each one says "this post" and can be read on its own. The prologue describes the Databricks pipeline that the rest of the book keeps comparing against, and the introduction lays out the plan as a table of twins: each MLOps job next to its LLMOps counterpart. Chapter numbers match the part numbers used in the text.
+
+The code is Python. The local model runs on a laptop GPU with Ollama, so most of the book can be reproduced at no API cost; one chapter compares it with Claude models through the API. The README of churn-copilot has the full runbook.
+
+## How this book was made {.unnumbered}
+
+The book was made with an AI coding agent (Claude Code), which ran the experiments, wrote the code and drafted the text under my direction. Every number was checked against the log it came from. If you find an error, please [open an issue](https://github.com/Athospd/churn-copilot/issues).
+
+## License {.unnumbered}
+
+The text and figures of this book are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt them for non-commercial purposes, with credit, under the same license.
+
+## How to cite {.unnumbered}
+
+Damiani, Athos Petri. 2026. *From MLOps to LLMOps: One project, from a churn model on Databricks to an LLM feature, with every number measured*. Version 1.0.0. <https://athospd.github.io/churn-copilot/>
+
+```bibtex
+@book{damiani2026llmops,
+  title   = {From {MLOps} to {LLMOps}: One project, from a churn model on {Databricks} to an {LLM} feature, with every number measured},
+  author  = {Damiani, Athos Petri},
+  year    = {2026},
+  edition = {1.0.0},
+  url     = {https://athospd.github.io/churn-copilot/}
+}
+```

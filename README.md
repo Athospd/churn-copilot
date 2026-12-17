@@ -1,6 +1,6 @@
 # churn-copilot
 
-The churn model from [churn-mlops-databricks](https://github.com/Athospd/churn-mlops-databricks), taken off Databricks and run as a plain service, then extended step by step into an LLM feature. Each step is a post in the blog series [From MLOps to LLMOps](https://athospd.github.io/athosdamiani/blog.html).
+The churn model from [churn-mlops-databricks](https://github.com/Athospd/churn-mlops-databricks), taken off Databricks and run as a plain service, then extended step by step into an LLM feature. Each step is a post in the blog series [From MLOps to LLMOps](https://athospd.github.io/athosdamiani/blog.html). The series is also a book, [From MLOps to LLMOps](https://athospd.github.io/churn-copilot/), built from the posts in `book/` (text and figures CC BY-NC-SA 4.0).
 
 The plan: an API that returns a customer's churn probability, then an LLM that explains it in plain language from the model's real output, an assistant that answers questions about the pipeline from its own docs, evals that gate every change, and the platform around it (Kubernetes, Terraform, CI/CD, monitoring).
 

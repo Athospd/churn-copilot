@@ -1,0 +1,6 @@
+# References {.unnumbered}
+
+The data, papers and tools the book builds on. Each link was checked when the book was published.
+
+::: {#refs}
+:::

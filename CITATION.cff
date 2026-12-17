@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this book or its code, please cite it as below."
+type: software
+title: "From MLOps to LLMOps: One project, from a churn model on Databricks to an LLM feature, with every number measured"
+authors:
+  - family-names: Damiani
+    given-names: Athos Petri
+version: "1.0.0"
+date-released: 2026-12-17
+url: "https://athospd.github.io/churn-copilot/"
+repository-code: "https://github.com/Athospd/churn-copilot"
+preferred-citation:
+  type: book
+  title: "From MLOps to LLMOps: One project, from a churn model on Databricks to an LLM feature, with every number measured"
+  authors:
+    - family-names: Damiani
+      given-names: Athos Petri
+  year: 2026
+  url: "https://athospd.github.io/churn-copilot/"

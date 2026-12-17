@@ -1,0 +1,47 @@
+# Glossary
+
+**Champion and challenger.** The version in production and the candidate that wants to replace it. Both are measured on the same held-out data, and the gate decides.
+
+**Chunk.** A piece of a document, here one section of a post, small enough to fit several of them in a prompt. Retrieval returns chunks, not documents.
+
+**Corpus.** The documents the assistant can retrieve from. Here, copies of the blog posts in `docs/corpus/`.
+
+**Corpus fingerprint.** A hash of every chunk's id and content, recorded with each eval run, so two runs made on different docs can't be compared by mistake.
+
+**Embedding.** A vector of numbers that stands for a piece of text, so that texts with similar meaning end up close together. Here made by `nomic-embed-text`.
+
+**Eval set.** Questions with checkable answers, some of them unanswerable from the docs, used to measure an LLM feature. It has a version, like the data a model is validated on.
+
+**Gate.** The rule that decides whether a change ships. For the churn model, the challenger's AUC can't drop more than 0.005 below the champion's. For the assistant, the challenger can't fail more than one gate question that the champion passed.
+
+**Grader.** The code, or the model, that decides whether an answer passed. Here a substring check of the expected facts, compared with hand labels before it was trusted.
+
+**Guardrail.** A check on an answer before the user sees it, which can turn a bad answer into a refusal. The input-side guardrail here is a distance threshold that refuses off-topic questions before the model is called.
+
+**Hit@k.** The share of questions for which a chunk that answers it is among the top k retrieved.
+
+**HPA.** HorizontalPodAutoscaler: the Kubernetes object that adds or removes pods to keep a metric, here CPU use, near a target.
+
+**kind.** Kubernetes in Docker: a whole Kubernetes cluster running as containers on one machine.
+
+**LLM judge.** A language model asked to grade another model's answer. It has to be checked against human labels like any other grader.
+
+**`not_in_docs`.** The field in the answer schema that lets the model say the docs don't cover a question, instead of guessing.
+
+**pgvector.** A Postgres extension that stores embeddings and finds the nearest ones.
+
+**Prompt injection.** Text in a question or a document that tries to change the model's instructions.
+
+**Refusal rate.** The share of answers that say the docs don't cover the question. It's the signal that moved most when the docs fell behind the questions.
+
+**Retrieval.** Finding the chunks most likely to answer a question, here by cosine distance between embeddings.
+
+**Structured output.** Constraining the model to answer in a JSON schema, so a program can read and check each field.
+
+**Terraform state.** Terraform's record of what it created, used to work out what a change would add, update or destroy.
+
+**Token.** The unit a language model reads and writes, roughly three-quarters of an English word. Latency and API cost both follow the number of tokens.
+
+**Top-1 distance.** The distance between a question and the closest chunk. It caught off-topic questions here, but not unanswerable ones.
+
+**Twin.** The book's word for an MLOps practice and its LLMOps counterpart, such as a validation metric and an eval set.
