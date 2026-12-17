@@ -12,6 +12,7 @@ dependencies = [
 
 [dependency-groups]
 llm = [
+    "anthropic>=2.22.0",
     "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
 ]

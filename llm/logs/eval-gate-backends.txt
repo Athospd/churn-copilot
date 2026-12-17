@@ -1,0 +1,8 @@
+champion gate-local-c 24/25  challenger gate-haiku-a 25/25  new failures 0 (max 1)  new passes 1  -> PASS
+  fixed: How many resources did the first terraform apply create?
+champion dev-local-c 26/31  challenger dev-haiku-a 27/31  new failures 0 (max 1)  new passes 1  -> PASS
+  fixed: How fast is the serving endpoint under load?
+champion gate-local-c 24/25  challenger gate-sonnet-a 25/25  new failures 0 (max 1)  new passes 1  -> PASS
+  fixed: How many resources did the first terraform apply create?
+champion dev-local-c 26/31  challenger dev-sonnet-a 27/31  new failures 0 (max 1)  new passes 1  -> PASS
+  fixed: How fast is the serving endpoint under load?

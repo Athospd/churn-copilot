@@ -45,6 +45,23 @@ def facts_ok(text, facts):
     return all(any(alt.lower() in t for alt in f) for f in facts)
 
 
+# USD per million tokens (input, output), published prices on 2026-12-17; Haiku's rate is for prompts up to 100K tokens
+PRICE = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00)}
+# thinking off, to match the local model: Haiku accepts "disabled", Sonnet 5.5 calls it "between_tools"
+THINKING_OFF = {"claude-haiku-5-5": {"type": "disabled"}, "claude-sonnet-5-5": {"type": "between_tools"}}
+
+
+def ask_claude(model, system, user):
+    """The same call through the Claude API: the same JSON schema, no temperature (Haiku 5.5 rejects sampling parameters)."""
+    import anthropic
+    m = anthropic.Anthropic().messages.parse(model=model, max_tokens=1024, system=system, thinking=THINKING_OFF[model],
+                                             messages=[{"role": "user", "content": user}], output_format=Answer)
+    u = m.usage
+    pin, pout = PRICE[model]
+    return m.parsed_output, {"prompt_eval_count": u.input_tokens, "eval_count": u.output_tokens,
+                             "usd": (u.input_tokens * pin + u.output_tokens * pout) / 1e6}
+
+
 def run(a):
     qs, set_hash = load(a.set)
     cfg = {"set": a.set, "set_hash": set_hash, "prompt": a.prompt, "prompt_hash": hashlib.sha256(PROMPTS[a.prompt].encode()).hexdigest()[:12],
@@ -56,13 +73,17 @@ def run(a):
         for q in qs:
             rows, _, _ = search(db, "chunks", q["q"], a.k, "vector", True)
             ctx = "\n\n".join(f"[{i}]\n{body}" for i, body in rows)
+            user = f"Excerpts:\n\n{ctx}\n\nQuestion: {q['q']}"
             t0 = time.perf_counter()
-            r = post("/api/chat", {"model": a.model, "stream": False, "think": False, "keep_alive": "10m",
-                                   "options": {"temperature": 0, "num_predict": 1024, "num_ctx": 8192},
-                                   "format": Answer.model_json_schema(),
-                                   "messages": [{"role": "system", "content": PROMPTS[a.prompt]},
-                                                {"role": "user", "content": f"Excerpts:\n\n{ctx}\n\nQuestion: {q['q']}"}]})
-            ans = Answer.model_validate_json(r["message"]["content"])
+            if a.model.startswith("claude-"):
+                ans, r = ask_claude(a.model, PROMPTS[a.prompt], user)
+            else:
+                r = post("/api/chat", {"model": a.model, "stream": False, "think": False, "keep_alive": "10m",
+                                       "options": {"temperature": 0, "num_predict": 1024, "num_ctx": 8192},
+                                       "format": Answer.model_json_schema(),
+                                       "messages": [{"role": "system", "content": PROMPTS[a.prompt]},
+                                                    {"role": "user", "content": user}]})
+                ans = Answer.model_validate_json(r["message"]["content"])
             retrieved = [i for i, _ in rows]
             answerable = bool(q["expect"])
             rec = {"config": cfg, "q": q["q"], "kind": q["kind"], "retrieved": retrieved,
@@ -70,7 +91,7 @@ def run(a):
                    "cited_ok": all(s in retrieved for s in ans.sources),
                    "facts_ok": facts_ok(ans.answer, q["facts"]) if answerable else None,
                    "total_s": round(time.perf_counter() - t0, 2), "prompt_tokens": r.get("prompt_eval_count"),
-                   "output_tokens": r.get("eval_count")}
+                   "output_tokens": r.get("eval_count"), "usd": r.get("usd")}
             # the code grader: refuse exactly when the docs can't answer; otherwise every key fact, and only cited excerpts
             rec["pass"] = ans.not_in_docs if not answerable else (not ans.not_in_docs and rec["facts_ok"] and rec["cited_ok"])
             f.write(json.dumps(rec) + "\n"); f.flush()

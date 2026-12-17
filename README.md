@@ -76,6 +76,12 @@ uv run --group llm python llm/eval.py retrieval-gate            # top-3 retrieva
 
 The retrieval gate also runs in CI (`.github/workflows/eval.yml`, on CPU). The answer gate needs a GPU and runs locally. Results are in `llm/logs/eval-*.txt`: a reworded prompt passed; a prompt without the "not in the docs" way out and retrieval with k=1 were each blocked with 4 new failures.
 
+## Part 6: API or GPU
+
+`llm/eval.py run --model claude-haiku-5-5` (or `claude-sonnet-5-5`) runs the same eval through the Claude API: same retrieval, prompt and answer schema, thinking off, and the cost of each answer from the returned token counts. It needs Claude API credentials (`ant auth login`, or `ANTHROPIC_API_KEY`). `llm/_compare_backends.py` reads the recorded runs and writes `llm/logs/eval-backends.txt`; the gates are in `llm/logs/eval-gate-backends.txt`.
+
+On the 25 gate questions: the laptop's `qwen3.5:4b` passes 24, Haiku 5.5 and Sonnet 5.5 pass 25 (both pass the gate against the laptop). Median latency was 1.4-1.7 s for both API models and 1.4-3.9 s on the laptop across four runs. Cost per 1,000 answers: $0.33 (Haiku), $6.66 (Sonnet), 43 Wh of GPU energy (laptop).
+
 ## Run it
 
 Needs [uv](https://docs.astral.sh/uv/), Docker, [kind](https://kind.sigs.k8s.io/) and kubectl, plus the daily CSV files made by `scripts/replay.py` in the Databricks repo (from the [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) data, CC BY 4.0).

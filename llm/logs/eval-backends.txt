@@ -1,0 +1,35 @@
+gate-v1, 25 questions, prompt v1, k=4; latency is the whole call, seen from the laptop (the API's includes the network)
+  laptop qwen3.5:4b  gate-champ-a   pass 24/25  p50 3.87 s  p90 6.62 s  prompt tok p50 1655  output tok p50 61  usd 0.0000 (0.00 per 1,000 answers)
+  laptop qwen3.5:4b  gate-champ-b   pass 24/25  p50 3.78 s  p90 5.43 s  prompt tok p50 1655  output tok p50 61  usd 0.0000 (0.00 per 1,000 answers)
+  laptop qwen3.5:4b  gate-local-c   pass 24/25  p50 1.44 s  p90 2.06 s  prompt tok p50 1655  output tok p50 58  usd 0.0000 (0.00 per 1,000 answers)
+  laptop qwen3.5:4b  gate-local-d   pass 24/25  p50 1.77 s  p90 2.65 s  prompt tok p50 1655  output tok p50 62  usd 0.0000 (0.00 per 1,000 answers)
+  claude-haiku-5-5   gate-haiku-a   pass 25/25  p50 1.62 s  p90 2.00 s  prompt tok p50 2695  output tok p50 111  usd 0.0083 (0.33 per 1,000 answers)
+  claude-haiku-5-5   gate-haiku-b   pass 25/25  p50 1.39 s  p90 1.83 s  prompt tok p50 2695  output tok p50 107  usd 0.0082 (0.33 per 1,000 answers)
+  claude-sonnet-5-5  gate-sonnet-a  pass 25/25  p50 1.64 s  p90 2.17 s  prompt tok p50 2695  output tok p50 121  usd 0.1664 (6.66 per 1,000 answers)
+  claude-sonnet-5-5  gate-sonnet-b  pass 25/25  p50 1.68 s  p90 2.29 s  prompt tok p50 2695  output tok p50 116  usd 0.1666 (6.66 per 1,000 answers)
+
+run to run: identical answers between two runs of the same model
+  gate-champ-a vs gate-champ-b: same text 25/25, same verdict 25/25
+  gate-local-c vs gate-local-d: same text 24/25, same verdict 25/25
+  gate-haiku-a vs gate-haiku-b: same text 8/25, same verdict 25/25
+  gate-sonnet-a vs gate-sonnet-b: same text 8/25, same verdict 25/25
+
+dev-v1, 31 questions
+  laptop qwen3.5:4b  pass 26/31  usd 0.0000
+    fail: When does a new model replace the one in production?          chunk retrieved False  refused False
+    fail: How fast is the serving endpoint under load?                  chunk retrieved True  refused True
+    fail: What does pred_contrib=True give?                             chunk retrieved False  refused True
+    fail: What are maxSurge and maxUnavailable set to?                  chunk retrieved False  refused True
+    fail: What does --kubelet-insecure-tls fix on kind?                 chunk retrieved True  refused False
+  claude-haiku-5-5   pass 27/31  usd 0.0107
+    fail: When does a new model replace the one in production?          chunk retrieved False  refused False
+    fail: What does pred_contrib=True give?                             chunk retrieved False  refused True
+    fail: What are maxSurge and maxUnavailable set to?                  chunk retrieved False  refused True
+    fail: What does --kubelet-insecure-tls fix on kind?                 chunk retrieved True  refused False
+  claude-sonnet-5-5  pass 27/31  usd 0.2172
+    fail: When does a new model replace the one in production?          chunk retrieved False  refused False
+    fail: What does pred_contrib=True give?                             chunk retrieved False  refused True
+    fail: What are maxSurge and maxUnavailable set to?                  chunk retrieved False  refused True
+    fail: What does --kubelet-insecure-tls fix on kind?                 chunk retrieved True  refused False
+
+laptop GPU during gate-local-d: 190 samples, mean 81.8 W, max 115.7 W, max 90 C, SM clock median 675 MHz (max 1560); 1.08 Wh for 25 answers = 43 Wh per 1,000 answers (GPU only, includes the query embeddings)

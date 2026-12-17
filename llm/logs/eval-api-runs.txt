@@ -1,0 +1,9 @@
+gate-haiku-a: set gate-v1@1d1f5ac68df7 prompt v1@f4deaf34cd1e k=4  pass 25/25  (answerable 20/20, refused the unanswerable 5/5, retrieval hit 17/20, cited outside retrieved 0)  prompt tokens p50 2695
+gate-haiku-b: set gate-v1@1d1f5ac68df7 prompt v1@f4deaf34cd1e k=4  pass 25/25  (answerable 20/20, refused the unanswerable 5/5, retrieval hit 17/20, cited outside retrieved 0)  prompt tokens p50 2695
+gate-sonnet-a: set gate-v1@1d1f5ac68df7 prompt v1@f4deaf34cd1e k=4  pass 25/25  (answerable 20/20, refused the unanswerable 5/5, retrieval hit 17/20, cited outside retrieved 0)  prompt tokens p50 2695
+gate-sonnet-b: set gate-v1@1d1f5ac68df7 prompt v1@f4deaf34cd1e k=4  pass 25/25  (answerable 20/20, refused the unanswerable 5/5, retrieval hit 17/20, cited outside retrieved 0)  prompt tokens p50 2695
+gate-local-c: set gate-v1@1d1f5ac68df7 prompt v1@f4deaf34cd1e k=4  pass 24/25  (answerable 19/20, refused the unanswerable 5/5, retrieval hit 17/20, cited outside retrieved 0)  prompt tokens p50 1655
+dev-local-c: set dev-v1@e49feeb9fa5a prompt v1@f4deaf34cd1e k=4  pass 26/31  (answerable 21/26, refused the unanswerable 5/5, retrieval hit 22/26, cited outside retrieved 0)  prompt tokens p50 1779
+dev-haiku-a: set dev-v1@e49feeb9fa5a prompt v1@f4deaf34cd1e k=4  pass 27/31  (answerable 22/26, refused the unanswerable 5/5, retrieval hit 22/26, cited outside retrieved 0)  prompt tokens p50 2833
+dev-sonnet-a: set dev-v1@e49feeb9fa5a prompt v1@f4deaf34cd1e k=4  pass 27/31  (answerable 22/26, refused the unanswerable 5/5, retrieval hit 22/26, cited outside retrieved 0)  prompt tokens p50 2833
+gate-local-d: set gate-v1@1d1f5ac68df7 prompt v1@f4deaf34cd1e k=4  pass 24/25  (answerable 19/20, refused the unanswerable 5/5, retrieval hit 17/20, cited outside retrieved 0)  prompt tokens p50 1655
