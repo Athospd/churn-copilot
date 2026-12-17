@@ -1,3 +1,9 @@
-baseline gate-v1@c7d0d1e091d4: hit@3 17/20
-retrieval gate-v1@c7d0d1e091d4: hit@3 baseline 17/20, now 17/20 -> PASS
-exit 0
+  File "C:\Users\ap_da\churn-copilot\llm\eval.py", line 40
+    return json.loads(raw), hashlib.sha256(raw.replace(b"
+                                                       ^
+SyntaxError: unterminated string literal (detected at line 40)
+  File "C:\Users\ap_da\churn-copilot\llm\eval.py", line 40
+    return json.loads(raw), hashlib.sha256(raw.replace(b"
+                                                       ^
+SyntaxError: unterminated string literal (detected at line 40)
+exit 1
