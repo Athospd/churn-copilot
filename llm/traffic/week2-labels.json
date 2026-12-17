@@ -1,0 +1,177 @@
+[
+ {
+  "q": "How often did the code grader agree with my hand labels on the dev set?",
+  "facts": [
+   [
+    "25/26",
+    "25 of 26"
+   ]
+  ]
+ },
+ {
+  "q": "How often did the LLM judge agree with the hand labels?",
+  "facts": [
+   [
+    "22/26",
+    "22 of 26",
+    "only 22"
+   ]
+  ]
+ },
+ {
+  "q": "What does Claude Haiku 5.5 cost per 1,000 answers?",
+  "facts": [
+   [
+    "0.33"
+   ]
+  ]
+ },
+ {
+  "q": "What does Claude Sonnet 5.5 cost per 1,000 answers?",
+  "facts": [
+   [
+    "6.66"
+   ]
+  ]
+ },
+ {
+  "q": "How much GPU energy does the laptop use per 1,000 answers?",
+  "facts": [
+   [
+    "43"
+   ]
+  ]
+ },
+ {
+  "q": "Why does the Claude API call set no temperature?",
+  "facts": [
+   [
+    "sampling"
+   ]
+  ]
+ },
+ {
+  "q": "What did the prompt without a way out invent when asked how many users there are?",
+  "facts": [
+   [
+    "400,506",
+    "400506"
+   ]
+  ]
+ },
+ {
+  "q": "What hit@3 does the retrieval gate's baseline have?",
+  "facts": [
+   [
+    "17/20",
+    "17 of 20"
+   ]
+  ]
+ },
+ {
+  "q": "Why are the eval sets hashed with normalised line endings?",
+  "facts": [
+   [
+    "CRLF",
+    "line ending",
+    "Windows"
+   ]
+  ]
+ },
+ {
+  "q": "How many of the 25 answers had the same text in two Haiku runs?",
+  "facts": [
+   [
+    "8 of 25",
+    "8/25"
+   ]
+  ]
+ },
+ {
+  "q": "Which thinking setting turns thinking off on Sonnet 5.5?",
+  "facts": [
+   [
+    "between_tools"
+   ]
+  ]
+ },
+ {
+  "q": "How much did the laptop's median latency vary across the four gate runs?",
+  "facts": [
+   [
+    "3.87"
+   ],
+   [
+    "1.44"
+   ]
+  ]
+ },
+ {
+  "q": "How many prompt tokens did retrieving one chunk instead of four leave?",
+  "facts": [
+   [
+    "610"
+   ]
+  ]
+ },
+ {
+  "q": "What does Ollama do by default when an input is longer than nomic-embed-text's context?",
+  "facts": [
+   [
+    "truncat",
+    "first 2,048",
+    "first 2048"
+   ]
+  ]
+ },
+ {
+  "q": "How long does embedding a question take?",
+  "facts": [
+   [
+    "27"
+   ]
+  ]
+ },
+ {
+  "q": "How long did the CI runner take to embed the 69 chunks?",
+  "facts": [
+   [
+    "48"
+   ]
+  ]
+ },
+ {
+  "q": "How many of the gate questions can't be answered from the docs?",
+  "facts": [
+   [
+    "5",
+    "five"
+   ]
+  ]
+ },
+ {
+  "q": "Which prompt change did the gate block?",
+  "facts": [
+   [
+    "helpful answer",
+    "way out"
+   ]
+  ]
+ },
+ {
+  "q": "How many gate questions did the local champion pass?",
+  "facts": [
+   [
+    "24"
+   ]
+  ]
+ },
+ {
+  "q": "How much did all of part 6's API calls cost?",
+  "facts": [
+   [
+    "0.60"
+   ]
+  ]
+ }
+]

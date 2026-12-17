@@ -82,6 +82,20 @@ The retrieval gate also runs in CI (`.github/workflows/eval.yml`, on CPU). The a
 
 On the 25 gate questions: the laptop's `qwen3.5:4b` passes 24, Haiku 5.5 and Sonnet 5.5 pass 25 (both pass the gate against the laptop). Median latency was 1.4-1.7 s for both API models and 1.4-3.9 s on the laptop across four runs. Cost per 1,000 answers: $0.33 (Haiku), $6.66 (Sonnet), 43 Wh of GPU energy (laptop).
 
+## Part 7: monitoring without labels, and guardrails
+
+`llm/guard.py` checks each answer after the model replies (says "not covered" while answering, bad citation, a 3+ digit number not in the excerpts) and turns a flagged answer into a refusal; `python llm/guard.py` runs its self-check. `llm/monitor.py`:
+
+```sh
+uv run --group llm python llm/monitor.py guardrails     # replay the guardrails over every recorded eval run
+uv run --group llm python llm/monitor.py distance       # top-1 distance: answerable vs not; the pre-model threshold
+uv run --group llm python llm/monitor.py serve --traffic week2 --tag w2   # answer unlabelled traffic, log the signals
+uv run --group llm python llm/monitor.py week w1 w2     # signals side by side
+uv run --group llm python llm/monitor.py label w2 --labels week2-labels   # grade the hand-labelled sample
+```
+
+Traffic is in `llm/traffic/`: week 1 is the eval questions, week 2 is **simulated** (20 questions about parts 4-6, which the docs snapshot predated, 10 repeats, 3 off-topic). Results in `llm/logs/monitor-*.txt`: the guardrails flag 6 of the 12 wrong answers that weren't refusals, and 1 of 367 good ones; the refusal rate went from 25% to 70% in week 2 and to 33% after parts 4-6 were added to `docs/corpus/`.
+
 ## Run it
 
 Needs [uv](https://docs.astral.sh/uv/), Docker, [kind](https://kind.sigs.k8s.io/) and kubectl, plus the daily CSV files made by `scripts/replay.py` in the Databricks repo (from the [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) data, CC BY 4.0).

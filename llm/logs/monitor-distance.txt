@@ -1,0 +1,4 @@
+dev-v1: top-1 distance, answerable n=26 median 0.317 max 0.430; unanswerable n=5 median 0.368 min 0.301
+gate-v1: top-1 distance, answerable n=20 median 0.315 max 0.422; unanswerable n=5 median 0.383 min 0.278
+  threshold 0.430 on dev-v1: unanswerable refused before the model 0/5, answerable wrongly refused 0/26
+  threshold 0.430 on gate-v1: unanswerable refused before the model 0/5, answerable wrongly refused 0/20

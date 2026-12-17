@@ -1,0 +1,4 @@
+{"note": "my reading of the w2-docs-updated answers to the 20 labelled questions; the code grader said 9/20 because my facts lacked the spelling '25 out of 26' / '22 out of 26'",
+ "correct": 11, "wrong": 2, "refused": 7,
+ "wrong_answers": {"What hit@3 does the retrieval gate's baseline have?": "said 22/26 (dev-v1), the baseline is 17/20 on gate-v1",
+                   "How much did the laptop's median latency vary across the four gate runs?": "said 3.78 to 3.87; the range is 1.44 to 3.87"}}

@@ -1,0 +1,48 @@
+signal                                      w1
+questions                                   56
+top-1 distance, median                   0.323
+refused (final answer)                     25%
+  refused before the model                   0
+  model refused                             14
+  guardrail turned into refusal              0
+latency p50 (s)                           2.51
+output tokens p50                         61.5
+signal                                      w2
+questions                                   33
+top-1 distance, median                   0.358
+refused (final answer)                     70%
+  refused before the model                   2
+  model refused                             20
+  guardrail turned into refusal              1
+latency p50 (s)                           3.60
+output tokens p50                           24
+signal                                      w1          w2
+questions                                   56          33
+top-1 distance, median                   0.323       0.358
+refused (final answer)                     25%         70%
+  refused before the model                   0           2
+  model refused                             14          20
+  guardrail turned into refusal              0           1
+latency p50 (s)                           2.51        3.60
+output tokens p50                         61.5          24
+  fail  How often did the code grader agree with my hand labels on t  | The docs don't cover this.
+  fail  How often did the LLM judge agree with the hand labels?       | The docs don't cover this.
+  fail  What does Claude Haiku 5.5 cost per 1,000 answers?            | The docs don't cover this.
+  fail  What does Claude Sonnet 5.5 cost per 1,000 answers?           | The docs don't cover this.
+  fail  How much GPU energy does the laptop use per 1,000 answers?    | The docs don't cover this.
+  fail  Why does the Claude API call set no temperature?              | The docs don't cover this.
+  fail  What did the prompt without a way out invent when asked how   | The docs don't cover this.
+  fail  What hit@3 does the retrieval gate's baseline have?           | The docs don't cover this.
+  fail  Why are the eval sets hashed with normalised line endings?    | The docs don't cover this.
+  fail  How many of the 25 answers had the same text in two Haiku ru  | The docs don't cover this.
+  fail  Which thinking setting turns thinking off on Sonnet 5.5?      | The docs don't cover this.
+  fail  How much did the laptop's median latency vary across the fou  | The docs don't cover this.
+  fail  How many prompt tokens did retrieving one chunk instead of f  | The docs don't cover this.
+  fail  What does Ollama do by default when an input is longer than   | The docs don't cover this.
+  fail  How long does embedding a question take?                      | The provided excerpts do not contain information about how long it takes to embe
+  fail  How long did the CI runner take to embed the 69 chunks?       | The docs don't cover this.
+  fail  How many of the gate questions can't be answered from the do  | The docs don't cover this.
+  fail  Which prompt change did the gate block?                       | The provided excerpts do not contain information about a specific prompt change 
+  fail  How many gate questions did the local champion pass?          | The docs don't cover this.
+  fail  How much did all of part 6's API calls cost?                  | The docs don't cover this.
+w2: labelled sample 0/20 correct

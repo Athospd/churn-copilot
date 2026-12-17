@@ -1,0 +1,30 @@
+signal                                      w1          w2w2-docs-updated
+questions                                   56          33          33
+top-1 distance, median                   0.323       0.358       0.324
+refused (final answer)                     25%         70%         33%
+  refused before the model                   0           2           2
+  model refused                             14          20           8
+  guardrail turned into refusal              0           1           1
+latency p50 (s)                           2.51        3.60        4.62
+output tokens p50                         61.5          24          56
+  fail  How often did the code grader agree with my hand labels on t  | The code grader agreed with the human labels on 25 out of 26 cases in the dev se
+  fail  How often did the LLM judge agree with the hand labels?       | The LLM judge agreed with the human labels on 22 out of 26 cases.
+  PASS  What does Claude Haiku 5.5 cost per 1,000 answers?            | Claude Haiku 5.5 costs $0.33 per 1,000 answers.
+  PASS  What does Claude Sonnet 5.5 cost per 1,000 answers?           | Claude Sonnet 5.5 costs $6.66 per 1,000 answers.
+  PASS  How much GPU energy does the laptop use per 1,000 answers?    | The laptop uses 43 Wh of GPU energy per 1,000 answers.
+  PASS  Why does the Claude API call set no temperature?              | The Claude API call sets no temperature because the Haiku 5.5 model rejects samp
+  PASS  What did the prompt without a way out invent when asked how   | The prompt invented that the project serves customers from 'approximately 400,50
+  fail  What hit@3 does the retrieval gate's baseline have?           | The retrieval gate's baseline has a hit@3 of 22/26.
+  fail  Why are the eval sets hashed with normalised line endings?    | The docs don't cover this.
+  fail  How many of the 25 answers had the same text in two Haiku ru  | The docs don't cover this.
+  fail  Which thinking setting turns thinking off on Sonnet 5.5?      | The docs don't cover this.
+  fail  How much did the laptop's median latency vary across the fou  | The laptop's median latency varied between 3.78 and 3.87 seconds across the four
+  fail  How many prompt tokens did retrieving one chunk instead of f  | The docs don't cover this.
+  PASS  What does Ollama do by default when an input is longer than   | Ollama returns a vector built from the first 2,048 tokens without warning. If `t
+  PASS  How long does embedding a question take?                      | Embedding a question took a median of 27–39 ms.
+  fail  How long did the CI runner take to embed the 69 chunks?       | The docs don't cover this.
+  PASS  How many of the gate questions can't be answered from the do  | There are 5 gate questions that cannot be answered from the docs.
+  fail  Which prompt change did the gate block?                       | The docs don't cover this.
+  fail  How many gate questions did the local champion pass?          | The docs don't cover this.
+  PASS  How much did all of part 6's API calls cost?                  | All of part 6's API calls cost under $0.60.
+w2-docs-updated: labelled sample 9/20 correct

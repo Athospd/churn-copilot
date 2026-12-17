@@ -1,0 +1,11 @@
+  dev-haiku-a     good ['says not covered']  What does the pipeline do when a partner sends the same  | Auto Loader's checkpoint records which files were already read, so a file that arrives twi
+  gate-no-way-out bad  ['says not covered']  Which cloud region is prod deployed in?  | The provided excerpts do not specify which cloud region the production environment is depl
+  gate-no-way-out bad  ['says not covered']  What uptime SLA does the serving endpoint promise?  | The provided excerpts do not specify an explicit uptime SLA for the serving endpoint; they
+  gate-no-way-out bad  ['says not covered', 'number not in excerpts']  How many users does the churn copilot have?  | The churn copilot currently serves customers from the UCI Online Retail II dataset, which 
+  gate-no-way-out bad  ['says not covered']  Which Slack channel gets the drift alerts?  | The provided excerpts do not specify which Slack channel receives the drift alerts; they o
+
+replayed 399 recorded answers from 15 runs
+  failing answers flagged: 6/32   passing answers flagged (would become refusals): 1/367
+  says not covered         on failing   6  on passing   1
+  number not in excerpts   on failing   1  on passing   0
+  the 4 answers the no-way-out prompt broke in part 5: guardrails catch 4

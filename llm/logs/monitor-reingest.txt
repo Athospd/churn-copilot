@@ -1,0 +1,4 @@
+table chunks: 10 files, 95 chunks, words min/median/max 44/196/373
+embedded 26 (unchanged 69, deleted 0) in 1.1 s, tokens per chunk median 360 max 639; largest stored chunk 861 tokens
+retrieval gate-v1@1d1f5ac68df7: hit@3 baseline 17/20, now 17/20 -> PASS
+exit 0
