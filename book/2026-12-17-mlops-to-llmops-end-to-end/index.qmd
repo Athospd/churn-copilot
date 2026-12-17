@@ -115,4 +115,4 @@ In this order, because each step makes the next one safe:
 
 What I didn't build: streaming and time to first token, authentication, a load test of the LLM path, injection through documents, and anything with more than one user. Those are the next things I'd measure.
 
-The code and logs for every part are in [churn-copilot](https://github.com/Athospd/churn-copilot), and the README now has the full runbook from both clones. The eight posts will become a book, served from that repo.
+The code and logs for every part are in [churn-copilot](https://github.com/Athospd/churn-copilot), and the README now has the full runbook from both clones. The whole series is also a book, [From MLOps to LLMOps](https://athospd.github.io/churn-copilot/), served from that repo.
