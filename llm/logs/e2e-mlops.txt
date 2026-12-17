@@ -1,5 +1,6 @@
 # fresh clones of churn-mlops-databricks and churn-copilot, 2026-12-17; throwaway kind cluster 'e2e'
 replay.py, first run (split the spreadsheet into 604 daily files) rc=0 83.0s
+replay.py --until 2011-09-30, first try: rc=1, MemoryError on the laptop (train/export.py also hit an OpenBLAS allocation error); both passed unchanged on retry
 replay.py --until 2011-09-30   rc=0     3.8s  | uploaded 544 daily files to dbfs:/Volumes/churn_dev/bronze/landing/invoices
 train/export.py (to 2011-09-30) rc=0     9.7s  | }
 docker build (2011-09-30 model) rc=0     3.1s  | sha256:b8148546bbb6d81911fed0910d5ab8073719de930b04aa9cba7da561f74d71b5
