@@ -1,0 +1,36 @@
+   6.3s in 2494 out 88 ok  How do I go back to the previous version of the API after a 
+   1.5s in 2607 out 96 ok  A new pod keeps getting killed right after it starts. What w
+   1.9s in 1810 out 105 ok  Why does a pod need a readiness check separate from the live
+   0.9s in 1167 out 42 ok  How long did the autoscaler wait before removing pods after 
+   1.2s in 1559 out 58 ok  What stops two people from changing the infrastructure at th
+   1.3s in 1849 out 57 ok  Someone changed the cluster by hand. How do I see only what 
+   1.9s in 1644 out 111 ok  Why doesn't Terraform keep resetting the number of pods the 
+   1.6s in 1470 out 96 ok  Where is the infrastructure state stored, and how is it lock
+   1.5s in 1358 out 85 ok  When does a new model replace the one in production?
+   2.7s in 2661 out 142 ok  How does the pipeline avoid using information from the futur
+   0.7s in 1076 out 24 BAD How fast is the serving endpoint under load?
+   1.7s in 2026 out 83 ok  What does the pipeline do when a partner sends the same file
+   1.5s in 1715 out 46 ok  Why are the job schedules switched off by default?
+   2.5s in 1552 out 141 ok  Why was the explanation sometimes several times slower?
+   2.1s in 2020 out 88 ok  Does raising the randomness fix wrong explanations?
+   2.8s in 2183 out 128 ok  How often were the explanations wrong even though the JSON w
+   1.9s in 1596 out 79 ok  What does it cost in energy to explain one customer on the l
+   2.6s in 1943 out 104 ok  What does 127.0.0.1 have to do with latency?
+   2.3s in 2064 out 60 ok  What is MAX_AUC_DROP?
+   0.8s in 1136 out 24 BAD What does pred_contrib=True give?
+   1.3s in 1412 out 24 BAD What are maxSurge and maxUnavailable set to?
+   3.1s in 1875 out 109 ok  What does --kubelet-insecure-tls fix on kind?
+   3.2s in 2027 out 93 ok  What does num_predict do in the explanation call?
+   2.4s in 1779 out 63 ok  What is in .terraform.lock.hcl?
+   2.2s in 1590 out 54 ok  How many Optuna trials does training run?
+   3.6s in 2074 out 90 ok  What does if: always() do in the CI workflow?
+   2.7s in 1836 out 50 ok  How do I deploy this on AWS EKS?
+   3.0s in 1776 out 39 ok  Which vector database does part 4 use and how many documents
+   1.4s in 1180 out 24 ok  What GPU does the Databricks serving endpoint run on?
+   2.4s in 1743 out 24 ok  How do I rotate the Databricks personal access token?
+   1.9s in 1955 out 24 ok  What was the churn model's precision at a 0.5 threshold?
+
+answer-chunks-vector-k4: valid 31/31; refusal right 28/31; answered when it should refuse 0; refused when answerable 3; cited a source not retrieved 0
+prompt_tokens: p50 1779 max 2661
+output_tokens: p50 79 max 142
+total_s: p50 1.92 max 6.34

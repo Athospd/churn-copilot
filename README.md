@@ -48,6 +48,20 @@ uv run --group llm python llm/explain.py --customer 17463 --repeat 10 --temperat
 
 The runs behind the blog post are in `llm/logs/` (summaries) and `llm/runs/` (one JSON line per call). On an RTX 3070 Laptop GPU: 100/100 valid JSON, 20/100 with a reason pointing the wrong way, a median 15.6 s per explanation once the GPU throttled at 90 °C.
 
+## Part 4: retrieval over the project's own docs
+
+`llm/rag.py` answers questions about this project from its documentation: the series posts and both READMEs, snapshotted in `docs/corpus/`. Chunks go into Postgres 17 with pgvector, embedded with `nomic-embed-text`. Ingest only embeds what changed and asserts its checks (ids, sizes, dimension, one model, no silent truncation). `retrieve` measures hit@k and MRR on the labelled questions in `llm/questions.json` (built by `llm/_make_questions.py`) for vector, full-text and hybrid search. `answer` asks `qwen3.5:4b` for JSON with `not_in_docs` and cited chunk ids.
+
+```sh
+ollama pull nomic-embed-text
+docker compose up -d --wait            # Postgres + pgvector on 127.0.0.1:5433 (local only)
+uv run --group llm python llm/rag.py ingest
+uv run --group llm python llm/rag.py retrieve
+uv run --group llm python llm/rag.py answer
+```
+
+Results are in `llm/logs/` (`ingest.txt`, `retrieve.txt`, `answer-chunks-vector-k4.txt`) and `llm/runs/`. On 26 answerable questions, the right chunk was in the top 3 for 22 with vector search and 18 with full-text. All 5 unanswerable questions were refused.
+
 ## Run it
 
 Needs [uv](https://docs.astral.sh/uv/), Docker, [kind](https://kind.sigs.k8s.io/) and kubectl, plus the daily CSV files made by `scripts/replay.py` in the Databricks repo (from the [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) data, CC BY 4.0).

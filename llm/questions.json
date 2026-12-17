@@ -1,0 +1,249 @@
+[
+ {
+  "q": "How do I go back to the previous version of the API after a bad deploy on Kubernetes?",
+  "kind": "paraphrase",
+  "needle": "rollout undo deployment/churn-api",
+  "expect": [
+   "mlops-to-llmops-kubernetes#break-it-three-ways-1"
+  ]
+ },
+ {
+  "q": "A new pod keeps getting killed right after it starts. What was the cause?",
+  "kind": "paraphrase",
+  "needle": "OOMKilled",
+  "expect": [
+   "mlops-to-llmops-kubernetes#break-it-three-ways-2",
+   "mlops-to-llmops-kubernetes#what-i-can-answer-now"
+  ]
+ },
+ {
+  "q": "Why does a pod need a readiness check separate from the liveness check?",
+  "kind": "paraphrase",
+  "needle": [
+   "readiness decides whether the Service sends the pod traffic",
+   "Readiness controls traffic"
+  ],
+  "expect": [
+   "mlops-to-llmops-kubernetes#the-cluster-1",
+   "mlops-to-llmops-kubernetes#what-i-can-answer-now"
+  ]
+ },
+ {
+  "q": "How long did the autoscaler wait before removing pods after load stopped?",
+  "kind": "paraphrase",
+  "needle": "waited about five minutes",
+  "expect": [
+   "mlops-to-llmops-kubernetes#autoscaling-2"
+  ]
+ },
+ {
+  "q": "What stops two people from changing the infrastructure at the same moment?",
+  "kind": "paraphrase",
+  "needle": "Error acquiring the state lock",
+  "expect": [
+   "mlops-to-llmops-terraform#two-people-one-state"
+  ]
+ },
+ {
+  "q": "Someone changed the cluster by hand. How do I see only what changed outside the code?",
+  "kind": "paraphrase",
+  "needle": "plan -refresh-only",
+  "expect": [
+   "mlops-to-llmops-terraform#drift-someone-changes-the-cluster-by-hand"
+  ]
+ },
+ {
+  "q": "Why doesn't Terraform keep resetting the number of pods the autoscaler chose?",
+  "kind": "paraphrase",
+  "needle": "ignore_changes = [spec[0].replicas]",
+  "expect": [
+   "mlops-to-llmops-terraform#where-terraform-and-the-autoscaler-fight"
+  ]
+ },
+ {
+  "q": "Where is the infrastructure state stored, and how is it locked?",
+  "kind": "paraphrase",
+  "needle": "stores each root's state in a Secret",
+  "expect": [
+   "mlops-to-llmops-terraform#the-layout-2"
+  ]
+ },
+ {
+  "q": "When does a new model replace the one in production?",
+  "kind": "paraphrase",
+  "needle": "return chall_auc >= champ_auc - max_drop",
+  "expect": [
+   "mlops-on-databricks#the-promotion-gate-1",
+   "mlops-to-llmops-twins#three-twins-up-close"
+  ]
+ },
+ {
+  "q": "How does the pipeline avoid using information from the future when building training data?",
+  "kind": "paraphrase",
+  "needle": "point-in-time lookup only uses what was known",
+  "expect": [
+   "mlops-on-databricks#features-correct-in-time-2"
+  ]
+ },
+ {
+  "q": "How fast is the serving endpoint under load?",
+  "kind": "paraphrase",
+  "needle": "p95",
+  "expect": [
+   "churn-mlops-databricks-readme#intro",
+   "mlops-on-databricks#serve-it-measure-it-2"
+  ]
+ },
+ {
+  "q": "What does the pipeline do when a partner sends the same file twice?",
+  "kind": "paraphrase",
+  "needle": "Receiving the same file twice changes nothing",
+  "expect": [
+   "mlops-on-databricks#data-in-and-making-bad-data-fail-3"
+  ]
+ },
+ {
+  "q": "Why are the job schedules switched off by default?",
+  "kind": "paraphrase",
+  "needle": "ship paused, because the Free Edition quota",
+  "expect": [
+   "mlops-on-databricks#the-map"
+  ]
+ },
+ {
+  "q": "Why was the explanation sometimes several times slower?",
+  "kind": "paraphrase",
+  "needle": "The model isn't loaded yet",
+  "expect": [
+   "mlops-to-llmops-llm-basics#why-the-same-request-is-sometimes-much-slower"
+  ]
+ },
+ {
+  "q": "Does raising the randomness fix wrong explanations?",
+  "kind": "paraphrase",
+  "needle": "Randomness didn't fix the error",
+  "expect": [
+   "mlops-to-llmops-llm-basics#temperature"
+  ]
+ },
+ {
+  "q": "How often were the explanations wrong even though the JSON was valid?",
+  "kind": "paraphrase",
+  "needle": "20 of the 100 answers",
+  "expect": [
+   "mlops-to-llmops-llm-basics#getting-json-out-valid-is-not-the-same-as-right-1"
+  ]
+ },
+ {
+  "q": "What does it cost in energy to explain one customer on the laptop?",
+  "kind": "paraphrase",
+  "needle": "0.22 Wh",
+  "expect": [
+   "mlops-to-llmops-llm-basics#cost"
+  ]
+ },
+ {
+  "q": "What does 127.0.0.1 have to do with latency?",
+  "kind": "exact",
+  "needle": "Changing it to `127.0.0.1`",
+  "expect": [
+   "mlops-to-llmops-llm-basics#why-the-same-request-is-sometimes-much-slower"
+  ]
+ },
+ {
+  "q": "What is MAX_AUC_DROP?",
+  "kind": "exact",
+  "needle": "MAX_AUC_DROP = 0.005",
+  "expect": [
+   "mlops-on-databricks#the-promotion-gate-1",
+   "mlops-to-llmops-twins#three-twins-up-close"
+  ]
+ },
+ {
+  "q": "What does pred_contrib=True give?",
+  "kind": "exact",
+  "needle": "pred_contrib=True",
+  "expect": [
+   "mlops-to-llmops-llm-basics#the-twin-model-predict-becomes-a-prompt"
+  ]
+ },
+ {
+  "q": "What are maxSurge and maxUnavailable set to?",
+  "kind": "exact",
+  "needle": "maxSurge: 1, maxUnavailable: 0",
+  "expect": [
+   "mlops-to-llmops-kubernetes#the-cluster-1"
+  ]
+ },
+ {
+  "q": "What does --kubelet-insecure-tls fix on kind?",
+  "kind": "exact",
+  "needle": "kubelet-insecure-tls",
+  "expect": [
+   "churn-copilot-readme#run-it",
+   "mlops-to-llmops-kubernetes#autoscaling-1"
+  ]
+ },
+ {
+  "q": "What does num_predict do in the explanation call?",
+  "kind": "exact",
+  "needle": "capped the output at 4,096 tokens",
+  "expect": [
+   "mlops-to-llmops-llm-basics#thinking-what-it-costs-on-a-small-model"
+  ]
+ },
+ {
+  "q": "What is in .terraform.lock.hcl?",
+  "kind": "exact",
+  "needle": ".terraform.lock.hcl",
+  "expect": [
+   "mlops-to-llmops-terraform#the-layout-2"
+  ]
+ },
+ {
+  "q": "How many Optuna trials does training run?",
+  "kind": "exact",
+  "needle": "Optuna runs 30 trials",
+  "expect": [
+   "mlops-on-databricks#train-tune-track-2"
+  ]
+ },
+ {
+  "q": "What does if: always() do in the CI workflow?",
+  "kind": "exact",
+  "needle": "if: always()",
+  "expect": [
+   "mlops-on-databricks#git-and-ci-cd-1"
+  ]
+ },
+ {
+  "q": "How do I deploy this on AWS EKS?",
+  "kind": "none",
+  "needle": null,
+  "expect": []
+ },
+ {
+  "q": "Which vector database does part 4 use and how many documents does it hold?",
+  "kind": "none",
+  "needle": null,
+  "expect": []
+ },
+ {
+  "q": "What GPU does the Databricks serving endpoint run on?",
+  "kind": "none",
+  "needle": null,
+  "expect": []
+ },
+ {
+  "q": "How do I rotate the Databricks personal access token?",
+  "kind": "none",
+  "needle": null,
+  "expect": []
+ },
+ {
+  "q": "What was the churn model's precision at a 0.5 threshold?",
+  "kind": "none",
+  "needle": null,
+  "expect": []
+ }
+]

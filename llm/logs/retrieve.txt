@@ -1,0 +1,6 @@
+chunks           vector   n=26 hit@1 15/26  hit@3 22/26  hit@5 22/26  MRR 0.69  embed ms p50 27  query ms p50 2.2  exact hit@3 6/9  paraphrase hit@3 16/17
+chunks           fulltext n=26 hit@1 11/26  hit@3 18/26  hit@5 20/26  MRR 0.56  embed ms p50 0  query ms p50 2.1  exact hit@3 7/9  paraphrase hit@3 11/17
+chunks           hybrid   n=26 hit@1 14/26  hit@3 21/26  hit@5 23/26  MRR 0.67  embed ms p50 34  query ms p50 4.9  exact hit@3 6/9  paraphrase hit@3 15/17
+chunks_noprefix  vector   n=26 hit@1 15/26  hit@3 21/26  hit@5 21/26  MRR 0.69  embed ms p50 30  query ms p50 2.3  exact hit@3 6/9  paraphrase hit@3 15/17
+chunks_noprefix  fulltext n=26 hit@1 11/26  hit@3 18/26  hit@5 20/26  MRR 0.56  embed ms p50 0  query ms p50 1.7  exact hit@3 7/9  paraphrase hit@3 11/17
+chunks_noprefix  hybrid   n=26 hit@1 12/26  hit@3 22/26  hit@5 22/26  MRR 0.63  embed ms p50 39  query ms p50 4.8  exact hit@3 6/9  paraphrase hit@3 16/17

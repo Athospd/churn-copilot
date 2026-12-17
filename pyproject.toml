@@ -12,6 +12,7 @@ dependencies = [
 
 [dependency-groups]
 llm = [
+    "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
 ]
 train = [

@@ -1,0 +1,14 @@
+table chunks: 7 files, 69 chunks, words min/median/max 44/186/373
+embedded 69 (unchanged 0, deleted 0) in 2.3 s, tokens per chunk median 388 max 861; largest stored chunk 861 tokens
+--- second run
+table chunks: 7 files, 69 chunks, words min/median/max 44/186/373
+embedded 0 (unchanged 69, deleted 0) in 0.0 s; largest stored chunk 861 tokens
+--- no prefix
+table chunks_noprefix: 7 files, 69 chunks, words min/median/max 44/186/373
+embedded 69 (unchanged 0, deleted 0) in 2.1 s, tokens per chunk median 384 max 857; largest stored chunk 857 tokens
+--- after editing one heading and one sentence in the twins post
+table chunks: 7 files, 69 chunks, words min/median/max 44/186/373
+embedded 2 (unchanged 67, deleted 1) in 0.2 s, tokens per chunk median 314 max 387; largest stored chunk 861 tokens
+--- after restoring it
+table chunks: 7 files, 69 chunks, words min/median/max 44/186/373
+embedded 2 (unchanged 67, deleted 1) in 0.2 s, tokens per chunk median 316 max 388; largest stored chunk 861 tokens
