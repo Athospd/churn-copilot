@@ -69,8 +69,8 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b78bc898bbbbb594d628fcbdab6526fe.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-00ccc8ef231da54eaadab861741fbd9f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e7444a861456bcd91e2a3febe51f1146.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f6c55f289d23c39751595fbb2ddc514d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-61c5a7381d1bfc718af1230673b25597.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -536,6 +536,7 @@ div.csl-indent {
   says not covered         on failing   6  on passing   1
   number not in excerpts   on failing   1  on passing   0
   the 4 answers the no-way-out prompt broke in part 5: guardrails catch 4</code></pre>
+<p><em>Update: two claims in this section were corrected while I worked on <a href="../2026-12-17-mlops-to-llmops-end-to-end/index.html">part 8</a>. The 6 catches all come from the “says not covered” check, not from two checks together, and the one bad citation in part 5 came with a refusal, which the guardrails skip.</em></p>
 <p>Most of the 32 failing answers were already refusals, from a retrieval miss or a too-cautious model. A guardrail can only turn an answer into a refusal, so the number that matters is the 12 failing answers the model actually gave. The guardrails catch 6 of them, all through the “says not covered” check:</p>
 <ul>
 <li>the 4 from part 5’s prompt without a way out, including the invented “approximately 400,506 transactions”;</li>

@@ -105,8 +105,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b78bc898bbbbb594d628fcbdab6526fe.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-00ccc8ef231da54eaadab861741fbd9f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-e7444a861456bcd91e2a3febe51f1146.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f6c55f289d23c39751595fbb2ddc514d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-61c5a7381d1bfc718af1230673b25597.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -548,7 +548,7 @@ div.csl-indent {
 <h1 class="unnumbered">Preface</h1><p><img src="cover.png" title="From MLOps to LLMOps" class="quarto-cover-image nolightbox img-fluid" alt="Book cover in a dark pixel style: the title From MLOps to LLMOps, the line one project, every number measured, the eight topics of the book as coloured squares, and the author's name."></p>
 <p>I had built a churn model on Databricks from raw files to a served API: ingestion with data checks, a feature table, training tracked in MLflow, a promotion gate, a serving endpoint, a load test and drift monitoring. Then I wanted to know how much of that carries over to a feature built on a large language model, and what doesn’t.</p>
 <p>This book is the answer I found, built in one repository, <a href="https://github.com/Athospd/churn-copilot">churn-copilot</a>. It starts from the Databricks pipeline and adds, one chapter at a time, what an LLM feature needs: the platform pieces that Databricks had hidden from me (Kubernetes, Terraform), then an LLM call, retrieval over the project’s own docs, evals and a gate that blocks a bad prompt, a choice between an API and a local GPU, monitoring without labels, and guardrails. The last chapter rebuilds everything from fresh clones.</p>
-<p>Every number in the book comes from a run whose log is in the repository. Where traffic is simulated, the text says so. When a later chapter found a mistake in an earlier one, the earlier chapter says so too, instead of being quietly rewritten.</p>
+<p>Every number in the book comes from a run whose log is in churn-copilot or, for the prologue, in <a href="https://github.com/Athospd/churn-mlops-databricks">churn-mlops-databricks</a>. Where traffic is simulated, the text says so. When later work found a mistake in an earlier chapter, that chapter has a note saying what changed.</p>
 <p>The chapters were first published as a <a href="https://athospd.github.io/athosdamiani/blog.html">blog series</a>, so each one says “this post” and can be read on its own. The prologue describes the Databricks pipeline that the rest of the book keeps comparing against, and the introduction lays out the plan as a table of twins: each MLOps job next to its LLMOps counterpart. Chapter numbers match the part numbers used in the text.</p>
 <p>The code is Python. The local model runs on a laptop GPU with Ollama, so most of the book can be reproduced at no API cost; one chapter compares it with Claude models through the API. The README of churn-copilot has the full runbook.</p>
 <section id="how-this-book-was-made" class="level2 unnumbered">
