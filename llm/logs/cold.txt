@@ -1,0 +1,23 @@
+  1  12753 p=0.48 ttft=6.452s total=9.293s load=6.053s in=674 out=235 81C 1414MHz ok=True ungrounded=[] reasons=['orders_365d: said towards churn']
+  2  14319 p=0.72 ttft=0.241s total=2.469s load=0.005s in=670 out=158 88C 947MHz ok=True ungrounded=[] reasons=[]
+  3  17463 p=0.46 ttft=0.243s total=4.844s load=0.005s in=671 out=274 89C 754MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+  4  13261 p=0.72 ttft=0.268s total=5.435s load=0.005s in=666 out=238 89C 590MHz ok=True ungrounded=[] reasons=['orders_90d: not in top 3']
+  5  13477 p=0.33 ttft=0.28s total=5.698s load=0.006s in=673 out=218 89C 489MHz ok=True ungrounded=['30'] reasons=['avg_basket_365d: not in top 3']
+
+cold: 5 calls -> llm/runs/cold.jsonl
+valid JSON 5/5; with a number not in the input 2; with a wrong direction 2; with a reason outside the top 3 3
+GPU idle draw 36.9 W
+ttft_s         p50 0.268  p95 6.452  max 6.452  sum 7.484
+thinking_chars p50 0  p95 0  max 0  sum 0
+total_s        p50 5.435  p95 9.293  max 9.293  sum 27.739
+load_s         p50 0.005  p95 6.053  max 6.053  sum 6.074
+prompt_tokens  p50 671  p95 674  max 674  sum 3354
+cached_tokens  p50 162  p95 162  max 162  sum 648
+prompt_s       p50 0.231  p95 0.365  max 0.365  sum 1.245
+output_tokens  p50 235  p95 274  max 274  sum 1123
+gen_s          p50 4.601  p95 5.418  max 5.418  sum 20.254
+gpu_wh         p50 0.13001  p95 0.16099  max 0.16099  sum 0.6236
+gpu_wh_above_idle p50 0.0711  p95 0.08036  max 0.08036  sum 0.3393
+gpu_temp_c     p50 89  p95 89  max 89  sum 436
+sm_mhz         p50 754  p95 1414  max 1414  sum 4194
+generation 60 tokens/s, prompt processing 2883 tokens/s (medians)

@@ -1,0 +1,28 @@
+  1  17463 p=0.46 ttft=0.642s total=27.484s load=0.01s in=671 out=456 90C 223MHz ok=True ungrounded=['7', '642'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3', 'tenure_days: not in top 3', 'orders_365d: not in top 3']
+  2  17463 p=0.46 ttft=0.073s total=10.82s load=0.007s in=671 out=178 90C 210MHz ok=True ungrounded=[] reasons=['orders_90d: not in top 3']
+  3  17463 p=0.46 ttft=0.085s total=14.43s load=0.007s in=671 out=236 90C 228MHz ok=True ungrounded=[] reasons=['orders_90d: not in top 3']
+  4  17463 p=0.46 ttft=0.081s total=22.807s load=0.009s in=671 out=374 90C 224MHz ok=True ungrounded=[] reasons=['orders_90d: not in top 3', 'spend_365d: said towards churn', 'tenure_days: said away from churn', 'tenure_days: not in top 3', 'avg_basket_365d: said towards churn', 'avg_basket_365d: not in top 3']
+  5  17463 p=0.46 ttft=0.072s total=20.565s load=0.007s in=671 out=337 90C 211MHz ok=True ungrounded=['1,227', '642'] reasons=['recency_days: said towards churn', 'orders_90d: not in top 3', 'tenure_days: not in top 3']
+  6  17463 p=0.46 ttft=0.143s total=13.929s load=0.006s in=671 out=226 90C 227MHz ok=True ungrounded=[] reasons=['spend_365d: said towards churn', 'return_line_share_365d: said towards churn']
+  7  17463 p=0.46 ttft=0.074s total=13.006s load=0.007s in=671 out=212 90C 210MHz ok=True ungrounded=[] reasons=['recency_days: said towards churn', 'orders_90d: not in top 3']
+  8  17463 p=0.46 ttft=0.146s total=13.858s load=0.006s in=671 out=227 90C 211MHz ok=True ungrounded=[] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3', 'tenure_days: not in top 3']
+  9  17463 p=0.46 ttft=0.156s total=16.651s load=0.006s in=671 out=270 90C 217MHz ok=True ungrounded=[] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+ 10  17463 p=0.46 ttft=0.146s total=16.701s load=0.006s in=671 out=271 90C 221MHz ok=True ungrounded=[] reasons=['orders_90d: not in top 3', 'tenure_days: said away from churn', 'tenure_days: not in top 3']
+
+qwen3.5_4b-nothink-schema-t1: 10 calls -> llm/runs/qwen3.5_4b-nothink-schema-t1.jsonl
+valid JSON 10/10; with a number not in the input 2; with a wrong direction 8; with a reason outside the top 3 9
+GPU idle draw 30.7 W
+ttft_s         p50 0.143  p95 0.642  max 0.642  sum 1.618
+thinking_chars p50 0  p95 0  max 0  sum 0
+total_s        p50 16.651  p95 27.484  max 27.484  sum 170.251
+load_s         p50 0.007  p95 0.01  max 0.01  sum 0.071
+prompt_tokens  p50 671  p95 671  max 671  sum 6710
+cached_tokens  p50 667  p95 667  max 667  sum 6165
+prompt_s       p50 0.128  p95 0.47  max 0.47  sum 1.299
+output_tokens  p50 270  p95 456  max 456  sum 2787
+gen_s          p50 16.494  p95 26.841  max 26.841  sum 168.629
+gpu_wh         p50 0.23886  p95 0.39474  max 0.39474  sum 2.4556
+gpu_wh_above_idle p50 0.09699  p95 0.16056  max 0.16056  sum 1.0051
+gpu_temp_c     p50 90  p95 90  max 90  sum 900
+sm_mhz         p50 221  p95 228  max 228  sum 2182
+generation 16 tokens/s, prompt processing 7629 tokens/s (medians)

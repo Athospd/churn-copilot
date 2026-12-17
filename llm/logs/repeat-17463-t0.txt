@@ -1,0 +1,28 @@
+  1  17463 p=0.46 ttft=0.295s total=14.785s load=0.008s in=671 out=274 90C 239MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+  2  17463 p=0.46 ttft=0.111s total=16.342s load=0.009s in=671 out=274 90C 233MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+  3  17463 p=0.46 ttft=0.157s total=17.014s load=0.007s in=671 out=274 90C 210MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+  4  17463 p=0.46 ttft=0.152s total=16.439s load=0.007s in=671 out=274 90C 238MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+  5  17463 p=0.46 ttft=0.149s total=16.94s load=0.008s in=671 out=274 90C 230MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+  6  17463 p=0.46 ttft=0.151s total=16.861s load=0.007s in=671 out=274 90C 223MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+  7  17463 p=0.46 ttft=0.072s total=16.665s load=0.006s in=671 out=274 90C 210MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+  8  17463 p=0.46 ttft=0.088s total=16.746s load=0.007s in=671 out=274 90C 245MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+  9  17463 p=0.46 ttft=0.148s total=16.97s load=0.006s in=671 out=274 90C 210MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+ 10  17463 p=0.46 ttft=0.152s total=16.805s load=0.006s in=671 out=274 90C 223MHz ok=True ungrounded=['30'] reasons=['spend_365d: said towards churn', 'orders_90d: not in top 3']
+
+qwen3.5_4b-nothink-schema-t0: 10 calls -> llm/runs/qwen3.5_4b-nothink-schema-t0.jsonl
+valid JSON 10/10; with a number not in the input 10; with a wrong direction 10; with a reason outside the top 3 10
+GPU idle draw 28.8 W
+ttft_s         p50 0.151  p95 0.295  max 0.295  sum 1.475
+thinking_chars p50 0  p95 0  max 0  sum 0
+total_s        p50 16.805  p95 17.014  max 17.014  sum 165.567
+load_s         p50 0.007  p95 0.009  max 0.009  sum 0.071
+prompt_tokens  p50 671  p95 671  max 671  sum 6710
+cached_tokens  p50 667  p95 667  max 667  sum 6670
+prompt_s       p50 0.135  p95 0.241  max 0.241  sum 1.271
+output_tokens  p50 274  p95 274  max 274  sum 2740
+gen_s          p50 16.658  p95 16.857  max 16.857  sum 164.09
+gpu_wh         p50 0.2401  p95 0.24668  max 0.24668  sum 2.3839
+gpu_wh_above_idle p50 0.10793  p95 0.11114  max 0.11114  sum 1.0592
+gpu_temp_c     p50 90  p95 90  max 90  sum 900
+sm_mhz         p50 230  p95 245  max 245  sum 2261
+generation 16 tokens/s, prompt processing 5008 tokens/s (medians)

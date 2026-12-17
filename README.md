@@ -34,6 +34,20 @@ export KUBE_CONFIG_PATH=~/.kube/config
 (cd infra/envs/dev && terraform destroy)
 ```
 
+## Part 3: one LLM call, measured
+
+`llm/explain.py` asks an LLM to explain one churn score as JSON: a headline, two or three reasons (each with the feature and the direction it pushes), and one action. It runs locally on `qwen3.5:4b` through [Ollama](https://ollama.com), and logs per call: time to first token, Ollama's own timings, tokens in, out and cached, GPU energy, temperature and clock, whether the JSON validated, and two checks a program can do (each reason's direction against the model's contribution, and numbers that aren't in the input).
+
+```sh
+ollama pull qwen3.5:4b
+uv run --group llm python llm/explain.py --n 100              # JSON schema enforced
+uv run --group llm python llm/explain.py --n 100 --no-format  # JSON asked for in the prompt only
+uv run --group llm python llm/explain.py --n 5 --think        # thinking on (capped at 4,096 tokens)
+uv run --group llm python llm/explain.py --customer 17463 --repeat 10 --temperature 1
+```
+
+The runs behind the blog post are in `llm/logs/` (summaries) and `llm/runs/` (one JSON line per call). On an RTX 3070 Laptop GPU: 100/100 valid JSON, 20/100 with a reason pointing the wrong way, a median 15.6 s per explanation once the GPU throttled at 90 °C.
+
 ## Run it
 
 Needs [uv](https://docs.astral.sh/uv/), Docker, [kind](https://kind.sigs.k8s.io/) and kubectl, plus the daily CSV files made by `scripts/replay.py` in the Databricks repo (from the [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) data, CC BY 4.0).

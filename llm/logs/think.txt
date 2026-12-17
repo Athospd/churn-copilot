@@ -1,0 +1,23 @@
+  1  12753 p=0.48 ttft=Nones total=252.829s load=0.008s in=672 out=4096 90C 219MHz ok=False ungrounded=None reasons=None
+  2  14319 p=0.72 ttft=Nones total=254.922s load=0.011s in=668 out=4096 91C 217MHz ok=False ungrounded=None reasons=None
+  3  17463 p=0.46 ttft=Nones total=254.406s load=0.008s in=669 out=4096 91C 216MHz ok=False ungrounded=None reasons=None
+  4  13261 p=0.72 ttft=Nones total=262.9s load=0.008s in=664 out=4096 91C 218MHz ok=False ungrounded=None reasons=None
+  5  13477 p=0.33 ttft=Nones total=263.028s load=0.009s in=671 out=4096 90C 217MHz ok=False ungrounded=None reasons=None
+
+qwen3.5_4b-think-schema-t0: 5 calls -> llm/runs/qwen3.5_4b-think-schema-t0.jsonl
+valid JSON 0/5; with a number not in the input 0; with a wrong direction 0; with a reason outside the top 3 0
+GPU idle draw 26.1 W
+ttft_thinking_s p50 1.072  p95 1.276  max 1.276  sum 4.451
+thinking_chars p50 14601  p95 14687  max 14687  sum 72232
+total_s        p50 254.922  p95 263.028  max 263.028  sum 1288.085
+load_s         p50 0.008  p95 0.011  max 0.011  sum 0.044
+prompt_tokens  p50 669  p95 672  max 672  sum 3344
+cached_tokens  p50 163  p95 667  max 667  sum 1319
+prompt_s       p50 0.916  p95 1.07  max 1.07  sum 3.57
+output_tokens  p50 4096  p95 4096  max 4096  sum 20480
+gen_s          p50 254.125  p95 261.955  max 261.955  sum 1283.628
+gpu_wh         p50 3.67142  p95 3.67685  max 3.67685  sum 18.3307
+gpu_wh_above_idle p50 1.81077  p95 1.82146  max 1.82146  sum 8.9754
+gpu_temp_c     p50 91  p95 91  max 91  sum 453
+sm_mhz         p50 217  p95 219  max 219  sum 1087
+generation 16 tokens/s, prompt processing 733 tokens/s (medians)

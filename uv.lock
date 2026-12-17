@@ -54,6 +54,9 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
+llm = [
+    { name = "pydantic" },
+]
 train = [
     { name = "duckdb" },
     { name = "scikit-learn" },
@@ -69,6 +72,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
+llm = [{ name = "pydantic", specifier = ">=2.14.4" }]
 train = [
     { name = "duckdb", specifier = ">=2.0.1" },
     { name = "scikit-learn", specifier = ">=1.10.0" },
