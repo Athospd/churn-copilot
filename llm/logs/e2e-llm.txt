@@ -1,0 +1,11 @@
+# fresh clone of churn-copilot (commit aa3fe5f), 2026-12-17; models already pulled, uv cache warm
+git clone                    rc=0     1.2s  | 
+uv sync --group llm          rc=0     6.9s  | 
+docker compose up            rc=0     3.5s  |  Container e2e-db-1 Healthy 
+ollama has the models        rc=0     0.3s  | qwen3.5:4b                 d8b0f5e9760c    3.3 GB    10 days ago    
+rag.py ingest                rc=0     5.3s  | embedded 95 (unchanged 0, deleted 0) in 2.9 s, tokens per chunk median 360 max 861; largest stored chunk 861 tokens
+eval.py retrieval-gate       rc=0     1.5s  | retrieval gate-v1@1d1f5ac68df7: hit@3 baseline 17/20, now 17/20 -> PASS
+guard.py self-check          rc=0     1.0s  | guard self-check ok
+eval.py run gate-v1 (laptop) rc=0    54.1s  | e2e-gate: set gate-v1@1d1f5ac68df7 prompt v1@f4deaf34cd1e k=4  pass 23/25  (answerable 18/20, refused the unanswerable 5/5, retrieval hit 17/20, cited
+eval.py gate vs part 6 run   rc=0     0.9s  |   broke: How much CPU and memory does each API pod request?
+monitor.py serve week2       rc=0   127.7s  | output tokens p50                           56

@@ -1,0 +1,13 @@
+# fresh clones of churn-mlops-databricks and churn-copilot, 2026-12-17; throwaway kind cluster 'e2e'
+replay.py, first run (split the spreadsheet into 604 daily files) rc=0 83.0s
+replay.py --until 2011-09-30   rc=0     3.8s  | uploaded 544 daily files to dbfs:/Volumes/churn_dev/bronze/landing/invoices
+train/export.py (to 2011-09-30) rc=0     9.7s  | }
+docker build (2011-09-30 model) rc=0     3.1s  | sha256:b8148546bbb6d81911fed0910d5ab8073719de930b04aa9cba7da561f74d71b5
+kind create cluster            rc=0    28.9s  | Thanks for using kind! 😊
+kind load docker-image         rc=0    23.2s  | Image: "churn-api:0.1.0-e2e" with ID "sha256:b8148546bbb6d81911fed0910d5ab8073719de930b04aa9cba7da561f74d71b5" not yet present on node "e2e-control-plane", load
+kubectl apply                  rc=0     0.9s  | service/churn-api created
+kubectl rollout status         rc=0     6.2s  | deployment "churn-api" successfully rolled out
+curl /predict/12399            rc=0     0.2s  | {"customer_id":12399,"snapshot_date":"2011-09-01","p_churn":0.3782,"pod":"churn-api-867bff984f-6xfms"}
+kind delete cluster            rc=0     4.7s  | Deleted nodes: ["e2e-control-plane"]
+
+# export.py on the same files, before the fix: valid_auc 0.7979, 0.8004, 0.7983, 0.7979 in four runs (one as committed, three with only an ORDER BY added); after SET threads = 1: 0.7974 three times, model.txt sha256 637271a76f95 each time

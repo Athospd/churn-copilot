@@ -40,6 +40,12 @@ def load(name):
     return json.loads(raw), hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()[:12]
 
 
+def corpus(db):
+    """Fingerprint of what retrieval searches: chunk ids and content hashes. Runs before part 7 lack it (69 chunks)."""
+    rows = db.execute("SELECT id, hash FROM chunks ORDER BY id").fetchall()
+    return f"{len(rows)}@" + hashlib.sha256("\n".join(f"{i} {h}" for i, h in rows).encode()).hexdigest()[:12]
+
+
 def facts_ok(text, facts):
     t = text.lower()
     return all(any(alt.lower() in t for alt in f) for f in facts)
@@ -68,6 +74,8 @@ def run(a):
            "k": a.k, "how": "vector", "table": "chunks", "embed": "nomic-embed-text", "llm": a.model}
     out = RUNS / f"eval-{a.tag}.jsonl"
     assert not out.exists(), f"{out} exists: every run gets a new tag"
+    with psycopg.connect(DSN) as db:
+        cfg["corpus"] = corpus(db)
     recs = []
     with psycopg.connect(DSN) as db, out.open("w", encoding="utf-8") as f:
         for q in qs:
@@ -124,6 +132,8 @@ def gate(a):
     champ, chall = read(a.champion), read(a.challenger)
     assert [r["q"] for r in champ] == [r["q"] for r in chall], "both runs must use the same questions"
     assert champ[0]["config"]["set_hash"] == chall[0]["config"]["set_hash"], "both runs must use the same eval-set version"
+    assert champ[0]["config"].get("corpus", "pre-part-7") == chall[0]["config"].get("corpus", "pre-part-7"), \
+        "both runs must retrieve from the same docs: a changed corpus can leak the eval set into the excerpts"
     cp, hp = [r["pass"] for r in chall], [r["pass"] for r in champ]
     broke = [r["q"] for r, c, h in zip(chall, cp, hp) if h and not c]
     fixed = [r["q"] for r, c, h in zip(chall, cp, hp) if c and not h]
@@ -201,12 +211,15 @@ def retrieval_gate(a):
     with psycopg.connect(DSN) as db:
         hits = {q["q"]: any(i in q["expect"] for i, _ in search(db, "chunks", q["q"], 3, "vector", True)[0])
                 for q in qs if q["expect"]}
+        c = corpus(db)
     if a.update:
-        base_file.write_text(json.dumps({"set_hash": h, "hit3": hits}, indent=1), encoding="utf-8")
-        print(f"baseline {a.set}@{h}: hit@3 {sum(hits.values())}/{len(hits)}")
+        base_file.write_text(json.dumps({"set_hash": h, "corpus": c, "hit3": hits}, indent=1), encoding="utf-8")
+        print(f"baseline {a.set}@{h} on corpus {c}: hit@3 {sum(hits.values())}/{len(hits)}")
         return
     base = json.loads(base_file.read_text(encoding="utf-8"))
     assert base["set_hash"] == h, "the eval set changed: review it, then rerun with --update"
+    if base.get("corpus") != c:  # a docs change is what this gate is for, so report it rather than refuse
+        print(f"corpus changed since the baseline: {base.get('corpus', 'pre-part-7')} -> {c}")
     champ, chall = [base["hit3"][q] for q in hits], list(hits.values())
     ok = decide(chall, champ)
     print(f"retrieval {a.set}@{h}: hit@3 baseline {sum(champ)}/{len(champ)}, now {sum(chall)}/{len(chall)} -> {'PASS' if ok else 'BLOCKED'}")

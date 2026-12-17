@@ -96,18 +96,34 @@ uv run --group llm python llm/monitor.py label w2 --labels week2-labels   # grad
 
 Traffic is in `llm/traffic/`: week 1 is the eval questions, week 2 is **simulated** (20 questions about parts 4-6, which the docs snapshot predated, 10 repeats, 3 off-topic). Results in `llm/logs/monitor-*.txt`: the guardrails flag 6 of the 12 wrong answers that weren't refusals, and 1 of 367 good ones; the refusal rate went from 25% to 70% in week 2 and to 33% after parts 4-6 were added to `docs/corpus/`.
 
+## Part 8: end to end
+
+A fresh clone of this repo and of the Databricks repo, followed from this README, on 2026-12-17. Every step ran; the times are in `llm/logs/e2e-*.txt`. It found two problems, both fixed here:
+
+- `train/export.py` gave a different model on every run (validation AUC from 0.7979 to 0.8004 in four runs on the same files), because DuckDB adds floats in parallel in a different order each time. It now runs DuckDB on one thread: three runs, the same model file.
+- Parts 5 and 6 are now in `docs/corpus/`, and they quote the gate questions. A run now records a fingerprint of the chunks it searched (`corpus` in the run config), and `eval.py gate` refuses to compare runs made on different docs. The retrieval baseline was rebuilt on the new docs (17/20, unchanged). Five prompt-injection attempts (`llm/traffic/injection.json`, log in `llm/logs/monitor-injection.txt`) never got the attacker's words out, but three changed the answer: two blocked a correct answer, and one turned a refusal into a wrong answer. The same questions without the injected text are in `llm/traffic/injection-control.json`.
+
+The laptop's gate run on the new docs, `gate-local-e`, passes 23 of 25, one fewer than before: two new chunks about part 6 now outrank the one that answers "How much CPU and memory does each API pod request?".
+
 ## Run it
 
-Needs [uv](https://docs.astral.sh/uv/), Docker, [kind](https://kind.sigs.k8s.io/) and kubectl, plus the daily CSV files made by `scripts/replay.py` in the Databricks repo (from the [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) data, CC BY 4.0).
+Needs [uv](https://docs.astral.sh/uv/), Docker, [kind](https://kind.sigs.k8s.io/), kubectl and [Ollama](https://ollama.com/). Claude credentials are only needed for part 6. Times are from the fresh-clone run on my laptop (GPU for Ollama), with the Ollama models and uv's cache already on disk.
+
+**The churn model and its API (parts 1-2).** The data is [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) (CC BY 4.0). `scripts/replay.py` in the Databricks repo splits it into daily files, then uploads them to Databricks; without a Databricks workspace, pass `--databricks echo` and it only prints the upload command. `--until 2011-09-30` is the cut used in part 1.
 
 ```sh
-uv run --group train python train/export.py <folder with invoices_*.csv>
+git clone https://github.com/Athospd/churn-mlops-databricks
+curl -LO "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip" && unzip "online+retail+ii.zip"
+uv run --no-project --with pandas --with openpyxl python churn-mlops-databricks/scripts/replay.py \
+  --xlsx online_retail_II.xlsx --until 2011-09-30 --databricks echo      # 83 s the first time: writes daily/ and upload_2011-09-30/
+
+uv run --group train python train/export.py upload_2011-09-30           # 10 s: artifacts/ (model, features, meta.json)
 docker build -t churn-api:0.1.0 .
 
-kind create cluster --name churn
-kind load docker-image churn-api:0.1.0 --name churn
+kind create cluster --name churn                                         # 29 s
+kind load docker-image churn-api:0.1.0 --name churn                      # 23 s
 kubectl apply -f k8s/configmap.yaml -f k8s/deployment.yaml -f k8s/service.yaml
-kubectl rollout status deployment/churn-api
+kubectl rollout status deployment/churn-api                              # 6 s
 
 # the autoscaler needs metrics-server; on kind it also needs --kubelet-insecure-tls
 kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.8.1/components.yaml
@@ -117,6 +133,21 @@ kubectl apply -f k8s/hpa.yaml
 
 kubectl port-forward service/churn-api 8000:80   # then: curl localhost:8000/predict/12399
 kind delete cluster --name churn
+```
+
+Terraform (part 2) is in `infra/`; see its section above.
+
+**The docs assistant (parts 3-7).**
+
+```sh
+ollama pull qwen3.5:4b && ollama pull nomic-embed-text
+uv sync --group llm
+docker compose up -d --wait                                                    # Postgres + pgvector on 127.0.0.1:5433
+uv run --group llm python llm/rag.py ingest                                    # 5 s: 95 chunks
+uv run --group llm python llm/eval.py retrieval-gate --set gate-v1             # 2 s: the check CI runs
+uv run --group llm python llm/eval.py run --set gate-v1 --prompt v1 --tag mine # 54 s on the GPU
+uv run --group llm python llm/eval.py gate gate-local-e mine                   # compare with the recorded run
+docker compose down
 ```
 
 Tested with kind v0.33.0 (Kubernetes v1.37.0), kubectl v1.36.1, Docker 29.9.3, Terraform v1.17.3 (providers: kubernetes 3.6.0, helm 3.3.0).

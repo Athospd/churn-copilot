@@ -22,6 +22,7 @@ OUT = pathlib.Path(__file__).parents[1] / "artifacts"
 
 files = pathlib.Path(sys.argv[1]).as_posix()
 db = duckdb.connect()
+db.execute("SET threads = 1")  # parallel float sums change order run to run, and LightGBM's splits with them
 db.execute(f"""
 CREATE TABLE lines AS
 SELECT *, starts_with(invoice, 'C') AS is_return, quantity * price AS amount FROM (
